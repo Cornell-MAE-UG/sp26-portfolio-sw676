@@ -2,24 +2,20 @@
 layout: project
 title: System Dynamics Massage Gun Dissection
 description: Advanced CAD Project
-technologies: [Autodesk Fusion]
-image: /assets/images/radio-machine-cad.jpg
+technologies: [MATLAB, Slow-motion video analysis, FFT, State-space modeling]
+image: /assets/images/massage-gun-fig1.png
 ---
 
-For a class, we were asked to CAD a complex object. This design was...Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut nec accumsan leo. Pellentesque ornare orci enim, vitae vestibulum nibh rutrum in. Donec pharetra risus nec ipsum fringilla, et mattis tortor auctor. Duis tortor ante, posuere ut odio a, scelerisque interdum purus. Aenean faucibus luctus est, sed bibendum tellus. 
+For MAE 3260, my group (Jackie Antelo, Keira He, Sabrina Wang and I) dissected a percussive massage gun and applied system dynamics to explain how it works. The two things a user feels are oscillation and vibration, so we focused on what sets them.
 
-Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+![Exploded view of the massage gun]({{ "/assets/images/massage-gun-exploded.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
 
-![Shaded rendering of earlier version]({{ "/assets/images/radio-machine.jpg" | relative_url }}){: .inline-image-r style="width: 200px"}
+**My part: oscillation frequency vs. power setting.** I filmed the unloaded gun at settings 2 through 11 with a 240 fps camera and extracted the stroke frequency in MATLAB (grayscale, mean removal, 10 Hz high-pass, FFT). The frequency rose linearly from 31.4 Hz to 37.3 Hz, fitting f_rot = 30.05 + 0.658·s Hz. That is about 40 RPM per setting.
 
-Nulla et magna urna. Morbi a ipsum sollicitudin, rhoncus risus volutpat, ultricies nunc. Quisque mollis finibus ante id imperdiet. Quisque vehicula elit sit amet felis facilisis fermentum.
+**What it means.** Treating the setting as a motor voltage, the fit says each step adds about 2% of the base drive, consistent with the steady-state DC motor model. The rotating imbalance force (F = m·e·ω²) grows with f², so a 19% increase in frequency gives roughly a 41% increase in force, from 17.3 N to 24.3 N. A small peak at 2f_rot shows the motion is periodic but not a pure sine wave.
 
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+![Frequency vs. power setting with fit and spectra]({{ "/assets/images/massage-gun-fig1.png" | relative_url }}){: .inline-image-l}
 
-I was inspired by this old radio when I made this rendering:
+**Takeaways.** The system is open loop: no sensor feeds speed back, and frequency drops when the gun is pressed into something. A load cell or speed sensor with a proportional controller could hold the frequency under load. I learned how to turn a video into frequency data and connect measurements to a state-space and transfer-function model.
 
-![Photo of old radio]({{ "/assets/images/old-radio.jpg" | relative_url }}){: .inline-image-l}
-
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
-
-Aenean tincidunt aliquam arcu, in euismod dui dapibus eu. In placerat, mi et ultrices consequat, quam ligula cursus mauris, in semper neque nibh at est. Maecenas hendrerit dignissim porta. Phasellus nec fringilla dolor. Etiam efficitur nisi sit amet velit pharetra feugiat. Etiam ultrices turpis at leo semper, eleifend scelerisque neque malesuada. Aliquam molestie congue rhoncus. Donec blandit neque dolor, nec tristique mi pretium ac. Mauris tincidunt ullamcorper magna, nec pellentesque mi sagittis quis.
+[Group report (PDF)]({{ "/assets/files/massage-gun-report.pdf" | relative_url }})
