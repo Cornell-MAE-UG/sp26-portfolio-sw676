@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : Sabrina Wang
 title_separator          : "-"
 subtitle                 : # site tagline that appears below site title in masthead
-name                     : Sabrina wang
+name                     : Sabrina Wang
 description              : Sabrina Wang - Projects and CV 
 baseurl                  : "" # Set this to your repo name 
 
