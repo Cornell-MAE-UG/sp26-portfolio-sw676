@@ -1,6 +1,6 @@
 ---
 layout: default
-title: <Your Name> - Portfolio
+title: <Sabrina Wang> - Portfolio
 permalink: /projects/
 ---
 
