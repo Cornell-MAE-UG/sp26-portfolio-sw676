@@ -2,120 +2,1005 @@
 layout: project
 title: System Dynamics of a Massage Gun
 description: Experimental characterization, mechanical dissection, and dynamic modeling of a percussive massage gun.
-technologies: ["MATLAB", "FFT", "System Dynamics", "Vibration Analysis", "State-Space Modeling"]
+technologies: ["MATLAB", "FFT", "System Dynamics", "Mechanical Analysis", "Vibration Analysis", "State-Space Modeling"]
 image: /assets/images/massage-gun-fig1.png
 ---
 
-<div style="font-family: inherit; line-height: 1.7;">
+<style>
+.mg-project {
+    font-family: inherit;
+    line-height: 1.75;
+}
 
-<p style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #B31B1B; margin-bottom: 12px;">
-CORNELL UNIVERSITY &nbsp; | &nbsp; MAE 3260 &nbsp; | &nbsp; FALL 2026
+.mg-project h2 {
+    font-size: 27px;
+    margin-top: 40px;
+    margin-bottom: 18px;
+}
+
+.mg-project h3 {
+    font-size: 20px;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+.mg-project p {
+    margin-bottom: 16px;
+}
+
+.mg-project hr {
+    border: 0;
+    border-top: 1px solid #9995;
+    margin: 40px 0;
+}
+
+.mg-number {
+    color: #B31B1B;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.mg-eyebrow {
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+    color: #B31B1B;
+    text-transform: uppercase;
+}
+
+.mg-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.mg-stat {
+    border-top: 3px solid #B31B1B;
+    padding: 18px 8px;
+}
+
+.mg-value {
+    font-size: clamp(25px, 3vw, 36px);
+    color: #B31B1B;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.mg-unit {
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.mg-label {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 8px;
+}
+
+.mg-project figure {
+    margin: 28px auto;
+    text-align: center;
+    clear: both;
+}
+
+.mg-project figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: auto;
+    border-radius: 6px;
+}
+
+.mg-project figcaption {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.75;
+    margin-top: 12px;
+}
+
+.mg-equation {
+    text-align: center;
+    padding: 20px 12px;
+    margin: 22px 0;
+    background: rgba(128,128,128,0.06);
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    overflow-x: auto;
+}
+
+.mg-insight {
+    border-left: 3px solid #B31B1B;
+    background: rgba(179,27,27,0.035);
+    padding: 18px 22px;
+    margin: 25px 0;
+}
+
+.mg-insight p:last-child {
+    margin-bottom: 0;
+}
+
+.mg-project table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 22px 0;
+}
+
+.mg-project th {
+    text-align: left;
+    padding: 12px;
+    background: rgba(128,128,128,0.08);
+    border-bottom: 2px solid #9996;
+}
+
+.mg-project td {
+    padding: 12px;
+    border-bottom: 1px solid #9994;
+    vertical-align: top;
+}
+
+.mg-button {
+    display: inline-block;
+    background: #B31B1B;
+    color: white !important;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    margin: 10px 0;
+    transition: background 0.2s;
+}
+
+.mg-button:hover {
+    background: #861414;
+}
+
+.mg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin: 22px 0;
+}
+
+.mg-card {
+    border: 1px solid #9995;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.mg-card h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.mg-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.mg-project details {
+    border: 1px solid #9995;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin: 20px 0;
+}
+
+.mg-project summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mg-project pre {
+    font-size: 13px;
+    overflow-x: auto;
+    padding: 18px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    color: #222;
+}
+
+@media (max-width: 600px) {
+    .mg-project h2 {
+        font-size: 23px;
+    }
+
+    .mg-project table {
+        font-size: 12px;
+    }
+
+    .mg-project td,
+    .mg-project th {
+        padding: 8px;
+    }
+}
+</style>
+
+<div class="mg-project">
+
+<!-- PROJECT INTRODUCTION -->
+
+<p class="mg-eyebrow">
+Cornell University · MAE 3260 · Fall 2026
 </p>
 
-<p style="font-size: 19px; font-weight: 500; margin-bottom: 20px;">
-Experimental characterization, mechanical dissection, and dynamic modeling.
+<p style="font-size: 19px; font-weight: 500;">
+From physical dissection to mathematical modeling:
+investigating the mechanical and dynamic behavior
+of a percussive massage gun.
 </p>
 
-<h2 style="margin-top: 25px;">Project Overview</h2>
+<h2>Project Overview</h2>
 
 <p>
-Our team investigated how a percussive massage gun converts electrical energy into reciprocating mechanical motion and generates vibrations during operation.
+Our team investigated how a massage gun converts electrical
+energy into reciprocating mechanical motion and generates
+vibrations during operation.
 </p>
 
 <p>
-Through product dissection, experimental testing, and mathematical modeling, we characterized the relationship between motor speed, rotating imbalance, and mechanical vibration.
+We focused on two primary characteristics of the product:
+<strong>oscillation and vibration.</strong> Through experimental
+testing, product dissection, and mathematical modeling, we
+investigated how motor speed, component geometry, and mass
+distribution influence the performance of the device.
 </p>
 
-<p style="font-size: 13px; letter-spacing: 1px; font-weight: 600; margin-bottom: 4px;">
-PROJECT TEAM
+<p class="mg-eyebrow" style="margin-bottom: 4px;">
+Project Team
 </p>
 
-<p style="font-size: 15px;">
+<p style="font-size: 14px;">
 Jackie Antelo, Keira He, Dina Nabavian, and Sabrina Wang
 </p>
 
 <div style="clear: both;"></div>
 
-<a href="{{ '/assets/massage-gun-report.pdf' | relative_url }}"
+<a class="mg-button"
+   href="{{ '/assets/massage-gun-report.pdf' | relative_url }}"
    target="_blank"
-   rel="noopener noreferrer"
-   style="display: inline-block;
-          background-color: #B31B1B;
-          color: white;
-          padding: 12px 24px;
-          border-radius: 6px;
-          text-decoration: none;
-          font-weight: 600;
-          margin: 15px 0;">
-  View Full Technical Report (PDF) ↗
+   rel="noopener noreferrer">
+View Full Technical Report (PDF) ↗
 </a>
 
-<hr style="margin: 35px 0; opacity: 0.3;">
+<hr>
+
+<!-- KEY FINDINGS -->
 
 <h2>Key Findings</h2>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin: 25px 0 35px;">
+<div class="mg-stats">
 
-  <div style="border-top: 4px solid #B31B1B; padding: 18px 5px;">
-    <div style="font-size: 32px; font-weight: 700; color: #B31B1B; line-height: 1.2;">
-      31.4–37.3
+    <div class="mg-stat">
+        <div class="mg-value">31.4–37.3</div>
+        <div class="mg-unit">Hz</div>
+        <div class="mg-label">
+            Measured oscillation frequency
+        </div>
     </div>
-    <div style="font-size: 16px; font-weight: 600; margin-top: 5px;">
-      Hz
-    </div>
-    <div style="font-size: 14px; margin-top: 8px; opacity: 0.8;">
-      Measured oscillation frequency
-    </div>
-  </div>
 
-  <div style="border-top: 4px solid #B31B1B; padding: 18px 5px;">
-    <div style="font-size: 32px; font-weight: 700; color: #B31B1B; line-height: 1.2;">
-      0.998
+    <div class="mg-stat">
+        <div class="mg-value">18.8%</div>
+        <div class="mg-unit">Frequency Increase</div>
+        <div class="mg-label">
+            Across tested power settings
+        </div>
     </div>
-    <div style="font-size: 16px; font-weight: 600; margin-top: 5px;">
-      R²
-    </div>
-    <div style="font-size: 14px; margin-top: 8px; opacity: 0.8;">
-      Linear regression fit
-    </div>
-  </div>
 
-  <div style="border-top: 4px solid #B31B1B; padding: 18px 5px;">
-    <div style="font-size: 32px; font-weight: 700; color: #B31B1B; line-height: 1.2;">
-      +41%
+    <div class="mg-stat">
+        <div class="mg-value">+41%</div>
+        <div class="mg-unit">Force Increase</div>
+        <div class="mg-label">
+            Predicted rotating imbalance force
+        </div>
     </div>
-    <div style="font-size: 16px; font-weight: 600; margin-top: 5px;">
-      Force increase
-    </div>
-    <div style="font-size: 14px; margin-top: 8px; opacity: 0.8;">
-      Predicted rotating imbalance
-    </div>
-  </div>
 
 </div>
 
-<p>
-While the measured oscillation frequency increased by approximately 19%, the predicted rotating imbalance force increased by approximately 41%, demonstrating the quadratic relationship between rotational speed and imbalance force.
-</p>
+<div class="mg-insight">
+    <strong>Key Engineering Finding</strong>
+    <p>
+    A relatively small increase in rotational speed produces
+    a substantially larger increase in rotating imbalance force
+    because the force is proportional to the square of angular
+    velocity.
+    </p>
+</div>
 
-<hr style="margin: 35px 0; opacity: 0.3;">
+<hr>
+
+<!-- SYSTEM DISSECTION -->
 
 <h2>
-<span style="color: #B31B1B;">01 /</span>
+<span class="mg-number">01 /</span>
 System Dissection
 </h2>
 
 <p>
-The massage gun was disassembled to identify its internal components and understand how their interactions contribute to the overall functionality of the product.
+The massage gun was disassembled to identify its internal
+components and understand how their interactions contribute
+to the functionality of the product.
 </p>
 
-<figure style="margin: 30px auto; text-align: center;">
-  <img src="{{ '/assets/images/massage-gun-exploded.jpg' | relative_url }}"
-       alt="Exploded view of massage gun"
-       style="width: 100%; max-width: 700px; border-radius: 8px;">
-  <figcaption style="font-size: 13px; opacity: 0.75; margin-top: 10px;">
-    Figure 1. Exploded view of the massage gun and its internal components.
-  </figcaption>
+<figure>
+    <img src="{{ '/assets/images/massage-gun-exploded.jpg' | relative_url }}"
+         alt="Exploded view of the massage gun"
+         style="max-width: 750px;">
+    <figcaption>
+        Figure 1. Exploded view of the massage gun
+        and its internal components.
+    </figcaption>
 </figure>
+
+<h3>Component Identification</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Component</th>
+            <th>Function</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Battery</td>
+            <td>Supplies electrical energy to the system.</td>
+        </tr>
+        <tr>
+            <td>Control Electronics</td>
+            <td>Regulate motor operation according to the
+                selected power setting.</td>
+        </tr>
+        <tr>
+            <td>DC Motor</td>
+            <td>Converts electrical energy into rotational
+                mechanical motion.</td>
+        </tr>
+        <tr>
+            <td>Cam and Follower</td>
+            <td>Converts rotational motion into reciprocating
+                linear motion.</td>
+        </tr>
+        <tr>
+            <td>Rotating Assembly</td>
+            <td>Transfers rotational motion and contributes
+                to the dynamic forces acting on the system.</td>
+        </tr>
+        <tr>
+            <td>Massage Attachment</td>
+            <td>Delivers repetitive mechanical motion
+                to the user.</td>
+        </tr>
+        <tr>
+            <td>Housing</td>
+            <td>Supports and encloses the internal components.</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<!-- EXPERIMENTAL ANALYSIS -->
+
+<h2>
+<span class="mg-number">02 /</span>
+Experimental Characterization
+</h2>
+
+<h3>Oscillation Frequency vs. Power Setting</h3>
+
+<p>
+To characterize the operating behavior of the massage gun,
+we recorded its unloaded motion at power settings 2 through
+11 using a 240 fps slow-motion camera.
+</p>
+
+<p>
+The recorded videos were processed in MATLAB to determine
+the dominant oscillation frequency of the massage attachment
+using frequency-domain analysis.
+</p>
+
+<div class="mg-grid">
+
+    <div class="mg-card">
+        <p class="mg-eyebrow">Step 01</p>
+        <h3>Video Acquisition</h3>
+        <p>
+        Record the reciprocating motion at each power
+        setting using a 240 fps camera.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <p class="mg-eyebrow">Step 02</p>
+        <h3>Signal Processing</h3>
+        <p>
+        Convert video frames to grayscale, remove the
+        mean signal, and apply a 10 Hz high-pass filter.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <p class="mg-eyebrow">Step 03</p>
+        <h3>Frequency Analysis</h3>
+        <p>
+        Perform a Fast Fourier Transform (FFT) to
+        identify the dominant oscillation frequency.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <p class="mg-eyebrow">Step 04</p>
+        <h3>Parameter Estimation</h3>
+        <p>
+        Establish the relationship between the selected
+        power setting and measured oscillation frequency.
+        </p>
+    </div>
+
+</div>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-frequency.png' | relative_url }}"
+         alt="Measured oscillation frequency versus power setting"
+         style="max-width: 720px;">
+    <figcaption>
+        Figure 2. Experimental relationship between
+        power setting and oscillation frequency.
+    </figcaption>
+</figure>
+
+<p>
+The measured oscillation frequency increased approximately
+linearly from 31.4 Hz to 37.3 Hz across the tested power
+settings.
+</p>
+
+<p>
+Because the massage attachment completes one oscillation
+for every revolution of the motor shaft, the motor speed
+could be estimated without directly accessing the shaft.
+</p>
+
+<div class="mg-equation">
+    N = 60f
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Setting 2</th>
+            <th>Setting 11</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Oscillation Frequency</td>
+            <td>31.4 Hz</td>
+            <td>37.3 Hz</td>
+        </tr>
+        <tr>
+            <td>Estimated Motor Speed</td>
+            <td>1,884 RPM</td>
+            <td>2,238 RPM</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<!-- MECHANICAL DYNAMICS -->
+
+<h2>
+<span class="mg-number">03 /</span>
+Mechanical Dynamics and Vibration
+</h2>
+
+<h3>Motion-Conversion Mechanism</h3>
+
+<p>
+The massage gun uses a cam and follower mechanism to
+convert the rotational motion of the DC motor into
+reciprocating linear motion.
+</p>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-cam.jpg' | relative_url }}"
+         alt="Cam and follower motion conversion mechanism"
+         style="max-width: 550px;">
+    <figcaption>
+        Figure 3. Conversion of rotational mechanical
+        motion into reciprocating linear motion.
+    </figcaption>
+</figure>
+
+<p>
+For every complete rotation of the motor shaft, the
+massage attachment undergoes one complete oscillation.
+Therefore, the oscillation frequency is equivalent to
+the rotational frequency of the motor shaft.
+</p>
+
+<div class="mg-equation">
+    f = &omega; / 2&pi;
+</div>
+
+<h3>Mass Distribution and Rotating Imbalance</h3>
+
+<p>
+During dissection, we identified an asymmetric rotating
+component whose center of mass was offset from its axis
+of rotation. This offset generates a periodic force
+during operation and contributes to the vibrations
+experienced by the user.
+</p>
+
+<p>
+The rotating component was approximated as a uniform
+semicircular mass to estimate the location of its
+center of mass.
+</p>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-imbalance.png' | relative_url }}"
+         alt="Semicircular rotating mass and center of mass offset"
+         style="max-width: 600px;">
+    <figcaption>
+        Figure 4. Idealized geometry of the semicircular
+        rotating component and its offset from the
+        axis of rotation.
+    </figcaption>
+</figure>
+
+<p>
+The centroid of a uniform semicircle is located a
+distance of 4R/(3&pi;) above its flat edge.
+The rotation axis is located an additional 0.2 inches
+below the flat edge.
+</p>
+
+<div class="mg-equation">
+    d = 4R / (3&pi;) + 0.2 in
+</div>
+
+<p>
+This distance represents the eccentricity of the
+idealized rotating mass relative to its axis of rotation.
+</p>
+
+<h3>Rotating Imbalance Force</h3>
+
+<p>
+As the motor rotates, the eccentric mass produces
+a periodic force whose amplitude depends on the
+unbalanced mass, eccentricity, and angular velocity.
+</p>
+
+<div class="mg-equation">
+    F<sub>o</sub> = m<sub>e</sub>d&omega;<sup>2</sup>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Symbol</th>
+            <th>Definition</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>F<sub>o</sub></td>
+            <td>Amplitude of the rotating imbalance force</td>
+        </tr>
+        <tr>
+            <td>m<sub>e</sub></td>
+            <td>Unbalanced rotating mass</td>
+        </tr>
+        <tr>
+            <td>d</td>
+            <td>Center-of-mass offset from the rotation axis</td>
+        </tr>
+        <tr>
+            <td>&omega;</td>
+            <td>Angular velocity of the motor</td>
+        </tr>
+    </tbody>
+</table>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-force.png' | relative_url }}"
+         alt="Predicted normalized rotating imbalance force"
+         style="max-width: 720px;">
+    <figcaption>
+        Figure 5. Predicted normalized rotating imbalance
+        force across the measured operating frequency range.
+    </figcaption>
+</figure>
+
+<div class="mg-insight">
+    <strong>Why Rotational Speed Matters</strong>
+    <p>
+    Although the measured oscillation frequency increased
+    by approximately 19%, the predicted rotating imbalance
+    force increased by approximately 41%. This demonstrates
+    the importance of mass distribution when designing
+    high-speed rotating mechanical systems.
+    </p>
+</div>
+
+<h3>Forced Vibration and Resonance</h3>
+
+<p>
+To investigate how rotating imbalance contributes to
+the vibrations of the massage gun, I developed a
+simplified single-degree-of-freedom mass-spring-damper
+model using concepts introduced in MAE 3260.
+</p>
+
+<p>
+The periodic force generated by the eccentric rotating
+mass acts as the excitation to the mechanical system.
+</p>
+
+<div class="mg-equation">
+    Mÿ + bẏ + ky =
+    m<sub>e</sub>d&omega;<sup>2</sup> cos(&omega;t)
+</div>
+
+<p>
+The resulting steady-state vibration amplitude can be
+expressed as:
+</p>
+
+<div class="mg-equation">
+    <span style="display: inline-flex;
+                 align-items: center;
+                 gap: 10px;">
+        <span>Y&#772;<sub>o</sub> =</span>
+        <span style="display: inline-flex;
+                     flex-direction: column;
+                     text-align: center;">
+            <span style="border-bottom: 1px solid;
+                         padding: 4px 12px;">
+                m<sub>e</sub>d&omega;<sup>2</sup>
+            </span>
+            <span style="padding: 4px 12px;">
+                &radic;[(k − M&omega;<sup>2</sup>)<sup>2</sup>
+                + (b&omega;)<sup>2</sup>]
+            </span>
+        </span>
+    </span>
+</div>
+
+<p>
+This expression demonstrates how vibration amplitude
+depends on the operating frequency, mass distribution,
+effective stiffness, and damping of the system.
+</p>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-resonance.png' | relative_url }}"
+         alt="Theoretical frequency response for different damping ratios"
+         style="max-width: 720px;">
+    <figcaption>
+        Figure 6. Theoretical normalized frequency response
+        of a system subjected to rotating imbalance for
+        different damping ratios.
+    </figcaption>
+</figure>
+
+<p>
+When the operating frequency approaches the natural
+frequency of the system, the vibration amplitude can
+increase significantly. Increasing damping reduces the
+peak response near resonance.
+</p>
+
+<p style="font-size: 13px; opacity: 0.8;">
+Model limitation: The effective mass, stiffness, and
+damping of the complete massage gun assembly were not
+experimentally identified. The frequency response
+therefore illustrates theoretical behavior rather than
+a measured resonance of the actual product.
+</p>
+
+<details>
+    <summary>View MATLAB frequency-response code</summary>
+
+<pre><code>r = linspace(0,3,1500);
+zeta = [0.05 0.10 0.20 0.40];
+
+figure('Color','w');
+hold on;
+
+for i = 1:length(zeta)
+
+    A = r.^2 ./ sqrt((1-r.^2).^2 ...
+        + (2*zeta(i)*r).^2);
+
+    plot(r,A,'LineWidth',2,...
+        'DisplayName',sprintf('Damping = %.2f',zeta(i)));
+
+end
+
+xline(1,'--','Natural Frequency',...
+    'HandleVisibility','off');
+
+xlabel('Frequency Ratio');
+ylabel('Normalized Vibration Amplitude');
+title('Rotating Imbalance: Effect of Damping');
+
+legend('Location','northeast');
+grid on;
+set(gca,'FontSize',13);
+
+exportgraphics(gcf,...
+    'massage-gun-resonance.png',...
+    'Resolution',300);</code></pre>
+
+</details>
+
+<hr>
+
+<!-- SYSTEM MODELING -->
+
+<h2>
+<span class="mg-number">04 /</span>
+Electromechanical System Modeling
+</h2>
+
+<p>
+The massage gun was investigated as an electromechanical
+system consisting of electrical, rotational, and
+translational subsystems.
+</p>
+
+<p>
+The main input is the user-selected power setting,
+while the primary outputs are the oscillatory motion
+of the massage attachment and the vibrations generated
+during operation. External resistance applied to the
+massage attachment acts as a disturbance to the system.
+</p>
+
+<figure>
+    <img src="{{ '/assets/images/massage-gun-block-diagram.png' | relative_url }}"
+         alt="System block diagram of the massage gun"
+         style="max-width: 850px;">
+    <figcaption>
+        Figure 7. System-level representation of the
+        electrical input, motor rotation, reciprocating
+        motion, and vibration pathways.
+    </figcaption>
+</figure>
+
+<h3>System Dynamics Methods</h3>
+
+<div class="mg-grid">
+
+    <div class="mg-card">
+        <h3>Governing Equations</h3>
+        <p>
+        Ordinary differential equations describe the
+        electrical and mechanical behavior of the system.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <h3>Transfer Functions</h3>
+        <p>
+        Input-output relationships characterize the
+        dynamic behavior of the modeled subsystems.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <h3>State-Space Modeling</h3>
+        <p>
+        State variables represent the internal dynamic
+        behavior of the electromechanical system.
+        </p>
+    </div>
+
+    <div class="mg-card">
+        <h3>Frequency Response</h3>
+        <p>
+        Frequency-domain analysis characterizes the
+        relationship between excitation frequency and
+        vibration amplitude.
+        </p>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- ENGINEERING DESIGN -->
+
+<h2>
+<span class="mg-number">05 /</span>
+Engineering Design Considerations
+</h2>
+
+<p>
+The dissection and dynamic analysis provided insight
+into potential improvements to the mechanical design
+and operating performance of the massage gun.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Design Consideration</th>
+            <th>Potential Improvement</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Rotating Imbalance</td>
+            <td>
+            Optimize the rotating mass distribution to
+            reduce unwanted dynamic forces while preserving
+            the intended reciprocating motion.
+            </td>
+        </tr>
+        <tr>
+            <td>Structural Resonance</td>
+            <td>
+            Identify natural frequencies and adjust
+            structural stiffness if resonance occurs
+            within the operating range.
+            </td>
+        </tr>
+        <tr>
+            <td>Vibration Isolation</td>
+            <td>
+            Investigate damping materials and isolation
+            mechanisms to reduce vibration transmitted
+            to the user's hand.
+            </td>
+        </tr>
+        <tr>
+            <td>Motor Speed Consistency</td>
+            <td>
+            Investigate feedback control to maintain
+            consistent oscillation frequency under
+            varying external loads.
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="mg-insight">
+    <strong>Design Trade-Off</strong>
+    <p>
+    The desired reciprocating motion of the massage
+    attachment must be maintained while minimizing
+    unwanted vibrations transmitted through the housing.
+    Improving one characteristic should not compromise
+    the primary functionality of the product.
+    </p>
+</div>
+
+<hr>
+
+<!-- INDIVIDUAL CONTRIBUTIONS -->
+
+<h2>
+<span class="mg-number">06 /</span>
+My Contributions
+</h2>
+
+<p>
+My work focused on understanding the mechanical
+behavior of the massage gun and connecting its
+physical components to concepts from system dynamics.
+</p>
+
+<ul>
+    <li>
+        Participated in product dissection and internal
+        component identification.
+    </li>
+    <li>
+        Investigated the motion-conversion mechanism
+        and the relationship between rotational and
+        reciprocating motion.
+    </li>
+    <li>
+        Analyzed the center-of-mass location of the
+        asymmetric rotating component.
+    </li>
+    <li>
+        Investigated the periodic forces generated by
+        rotating imbalance.
+    </li>
+    <li>
+        Developed a theoretical forced-vibration model
+        to investigate vibration amplitude, resonance,
+        and damping.
+    </li>
+    <li>
+        Connected the analytical results to potential
+        mechanical design improvements.
+    </li>
+</ul>
+
+<hr>
+
+<!-- REFLECTION -->
+
+<h2>
+<span class="mg-number">07 /</span>
+Key Takeaways
+</h2>
+
+<p>
+This project demonstrated how concepts from system
+dynamics can be applied to understand the behavior
+of everyday mechanical products.
+</p>
+
+<p>
+One of the most interesting findings was that a
+relatively small increase in rotational speed can
+produce a much larger increase in rotating imbalance
+force. This emphasized the importance of considering
+mass distribution, operating frequency, stiffness,
+and damping during mechanical design.
+</p>
+
+<p>
+Through experimental testing, product dissection,
+and analytical modeling, I gained a better
+understanding of how individual electrical and
+mechanical components interact within a complete
+engineering system.
+</p>
+
+<hr>
+
+<!-- TECHNICAL REPORT -->
+
+<h2>Technical Documentation</h2>
+
+<div style="border: 1px solid #9995;
+            border-radius: 8px;
+            padding: 25px;">
+
+    <p class="mg-eyebrow">Full Project Report</p>
+
+    <h3 style="margin-top: 8px;">
+        System Dynamics of a Massage Gun
+    </h3>
+
+    <p style="font-size: 14px;">
+        Includes experimental procedures, dissection
+        diagrams, mathematical derivations, system
+        models, and detailed technical analysis.
+    </p>
+
+    <a class="mg-button"
+       href="{{ '/assets/massage-gun-report.pdf' | relative_url }}"
+       target="_blank"
+       rel="noopener noreferrer">
+        View Full Technical Report (PDF) ↗
+    </a>
+
+</div>
+
+<p style="font-size: 12px;
+          text-align: center;
+          opacity: 0.65;
+          margin-top: 35px;">
+Cornell University · Mechanical and Aerospace Engineering
+<br>
+MAE 3260 — System Dynamics · Fall 2026
+</p>
 
 </div>
