@@ -36,6 +36,20 @@ Jackie Antelo, Keira He, Dina Nabavian, and Sabrina Wang
 
 <div style="clear: both;"></div>
 
+<a href="{{ '/assets/files/massage-gun-report.pdf' | relative_url }}"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="display: inline-block;
+          background-color: #B31B1B;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 6px;
+          text-decoration: none;
+          font-weight: 600;
+          margin: 15px 0;">
+  View Full Technical Report (PDF) ↗
+</a>
+
 <hr style="margin: 35px 0; opacity: 0.3;">
 
 <h2>Key Findings</h2>
