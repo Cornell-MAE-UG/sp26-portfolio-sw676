@@ -358,10 +358,6 @@ Figure 8. Normal stress distribution along the handle, excluding local stress co
 </figcaption>
 </figure>
 
-<p>
-When local stress concentrations are excluded, the maximum normal stress along the selected path is <strong>15,271 psi</strong>, compared to the hand-calculated value of 16,070 psi. This corresponds to a percent difference of <strong>5.10%</strong>.
-</p>
-
 <h4 style="margin-top: 30px;">5. Summary of FEM Results</h4>
 
 <table class="table table-bordered" style="width: 100%; margin: 20px 0;">
@@ -407,6 +403,12 @@ Figure 8. Total deformation distribution of the improved torque wrench.
 </figcaption>
 </figure>
 
+<p><strong>Comparison of Displacements</strong></p>
+
+<p>
+The FEM calculated a larger displacement than the hand calculations, with a <strong>percent difference of 22.95%</strong>. This difference may be attributed to the simplified beam geometry assumed in the hand calculations, which neglects variations in cross-sectional geometry and shear deformation.
+</p>
+
 <p><strong>Comparison of Maximum Normal Stresses</strong></p>
 
 <p>
@@ -421,11 +423,7 @@ This large difference occurs because the hand calculations assume simplified bea
 However, when local stress concentrations are excluded, the FEM and hand-calculated stresses are relatively close, with a <strong>percent difference of 5.10%</strong>.
 </p>
 
-<p><strong>Comparison of Displacements</strong></p>
 
-<p>
-The FEM calculated a larger displacement than the hand calculations, with a <strong>percent difference of 22.95%</strong>. This difference may be attributed to the simplified beam geometry assumed in the hand calculations, which neglects variations in cross-sectional geometry and shear deformation.
-</p>
 
 <p>
 The FEM accounts for the actual three-dimensional geometry and load distribution of the wrench, which may result in greater flexibility and displacement.
