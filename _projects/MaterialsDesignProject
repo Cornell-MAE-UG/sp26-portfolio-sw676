@@ -30,6 +30,7 @@ For my Mechanics of Materials final design project, I designed and analyzed a ho
 <h2 style="color: #B31B1B; margin-top: 30px; border-bottom: 2px solid #B31B1B; padding-bottom: 8px; clear: both;">
 The Baseline Design
 </h2>
+<div style="margin-left: 30px;">
 
 <p><strong>Material:</strong> M42 Steel</p>
 
@@ -45,6 +46,7 @@ The Baseline Design
 
 <p><strong>Applied force:</strong> 37.5 lbf</p>
 
+</div>
 <h3 style="margin-top: 25px;">Results</h3>
 
 <h4>1. Hand Calculation Results</h4>
