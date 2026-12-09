@@ -1098,4 +1098,46 @@ The project also strengthened my ability to interpret numerical results and bala
 <li>Engineering documentation</li>
 </ul>
 
+<hr style="margin: 35px 0; opacity: 0.3;">
+
+<h2 style="margin-top: 30px;">MATLAB Design Code</h2>
+
+<p>
+MATLAB was used to evaluate the selected material and geometry,
+calculate bending stress, load-point deflection, safety factors,
+weight, and material cost, and verify the analytical design requirements.
+</p>
+
+<p>
+<a href="{{ tw }}MaterialsFinalProject.m" download
+style="color: #B31B1B; font-weight: 600;">
+Download MATLAB Source Code (.m)
+</a>
+</p>
+
+<details style="margin: 20px 0; border: 1px solid #ccc; border-radius: 6px; padding: 15px;">
+
+<summary style="cursor: pointer; font-weight: 600;">
+View MATLAB Code
+</summary>
+
+<pre style="margin-top: 15px; padding: 15px; font-size: 12px; max-height: 500px; overflow: auto;"><code id="matlab-source" class="language-matlab">Loading MATLAB code...</code></pre>
+
+</details>
+
+<script>
+fetch("{{ tw }}MaterialsFinalProject.m")
+  .then(response => {
+    if (!response.ok) throw new Error("File not found");
+    return response.text();
+  })
+  .then(code => {
+    document.getElementById("matlab-source").textContent = code;
+  })
+  .catch(() => {
+    document.getElementById("matlab-source").textContent =
+      "Unable to display code. Please use the download link above.";
+  });
+</script>
+
 </div>
