@@ -344,6 +344,28 @@ Figure 7. Localized stress concentration near the square drive connection.
 </figcaption>
 </figure>
 
+<h5 style="margin-top: 25px;">
+Normal Stress Excluding Local Stress Concentrations
+</h5>
+
+<p>
+To compare the FEM results with the analytical calculations, the normal stress was evaluated along a selected path on the handle, excluding the localized stress concentrations near the square drive connection.
+</p>
+
+<figure style="margin: 25px 0; text-align: center;">
+<a href="{{ tw }}normalStressLine.png">
+<img src="{{ tw }}normalStressLine.png" alt="Normal stress excluding local stress concentrations" style="width: 100%; height: auto;">
+</a>
+
+<figcaption style="font-size: 13px; color: #777; margin-top: 8px;">
+Figure 8. Normal stress distribution along the handle, excluding local stress concentrations.
+</figcaption>
+</figure>
+
+<p>
+When local stress concentrations are excluded, the maximum normal stress along the selected path is <strong>15,271 psi</strong>, compared to the hand-calculated value of 16,070 psi. This corresponds to a percent difference of <strong>5.10%</strong>.
+</p>
+
 <h4 style="margin-top: 30px;">5. Summary of FEM Results</h4>
 
 <table class="table table-bordered" style="width: 100%; margin: 20px 0;">
