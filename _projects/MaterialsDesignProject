@@ -1,65 +1,478 @@
+---
+layout: project
+title: Torque Wrench Design and Optimization
+description: Mechanical Design, Material Selection, and Finite Element Analysis
+technologies: [MATLAB, Autodesk Fusion, ANSYS Mechanical, Granta EduPack]
+image: /assets/images/torque-wrench/CAD1.webp
+---
 
-<h3>Engineering Design Files</h3>
+*Cornell University | MAE 3270 – Mechanics of Materials | Fall 2026*
 
-<p>
-Access the original CAD geometry and dimensioned
-engineering drawing developed for this project.
-</p>
+## Project Overview
 
-<div class="tw-grid">
+For my Mechanics of Materials final design project, I was tasked with designing a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch square drive and a rated torque of 600 in-lbf.
 
-    <div class="tw-card">
-        <p class="tw-eyebrow">3D Model · STEP</p>
+The objective was to improve the sensitivity of the wrench while maintaining sufficient resistance to yielding, crack growth, and fatigue. Other design considerations included material cost, weight, machinability, recyclability, and corrosion resistance.
 
-        <h3>Torque Wrench CAD Model</h3>
+![CAD model of the improved torque wrench]({{ "/assets/images/torque-wrench/CAD1.webp" | relative_url }}){: .inline-image-r style="width: 350px"}
 
-        <p>
-        Solid CAD geometry compatible with Autodesk Fusion,
-        SolidWorks, Inventor, and ANSYS Mechanical.
-        </p>
+Starting with a provided M42 steel baseline design, I used analytical calculations and MATLAB to investigate how different materials and geometric dimensions affected the performance of the wrench. I then developed an improved design using 7050-T7451 aluminum, modeled it in Autodesk Fusion, and evaluated its mechanical behavior through finite element analysis in ANSYS Mechanical.
 
-        <a href="{{ '/assets/files/torque-wrench/TorqueWrench.step' | relative_url }}"
-           download="TorqueWrench.step"
-           style="display:inline-block;
-                  background:#B31B1B;
-                  color:white;
-                  padding:10px 18px;
-                  border-radius:5px;
-                  text-decoration:none;
-                  font-weight:600;">
-            Download STEP File ↓
-        </a>
-    </div>
+## Design Requirements
 
-    <div class="tw-card">
-        <p class="tw-eyebrow">Technical Drawing · PDF</p>
+The torque wrench was designed according to the following requirements:
 
-        <h3>Dimensioned Engineering Drawing</h3>
+| Design Parameter | Requirement |
+|---|---:|
+| Rated torque | 600 in-lbf |
+| Square drive | 3/8 in |
+| Minimum load point deflection | 1.0 in |
+| Static strength safety factor | ≥ 2.0 |
+| Crack growth safety factor | ≥ 2.0 |
+| Fatigue safety factor | ≥ 1.5 |
+| Fatigue life | 100,000 cycles |
+| Loading condition | Fully reversed |
+| Assumed crack depth | 0.04 in |
 
-        <p>
-        Engineering drawing containing orthographic
-        and isometric views, key dimensions, material
-        specifications, and clamping requirements.
-        </p>
+---
 
-        <a href="{{ '/assets/files/torque-wrench/TorqueWrenchDrawing.pdf' | relative_url }}"
-           download="TorqueWrenchDrawing.pdf"
-           style="display:inline-block;
-                  background:#B31B1B;
-                  color:white;
-                  padding:10px 18px;
-                  border-radius:5px;
-                  text-decoration:none;
-                  font-weight:600;">
-            Download Drawing ↓
-        </a>
+## 1. Baseline Design
 
-        <p style="margin-top:12px;">
-            <a href="{{ '/assets/files/torque-wrench/TorqueWrenchDrawing.pdf' | relative_url }}"
-               target="_blank" rel="noopener">
-                View drawing in browser ↗
-            </a>
-        </p>
-    </div>
+### Analytical Calculations
 
-</div>
+The provided baseline design consisted of a rectangular M42 steel handle with a length of 16 inches, a width of 0.45 inches, and a thickness of 0.50 inches.
+
+The wrench was initially modeled as a cantilever beam subjected to a transverse force at the load point. This simplified model allowed the maximum bending stress, deflection, and safety factors to be calculated analytically.
+
+The applied force was determined from the rated torque:
+
+$$
+F=\frac{T}{L}
+$$
+
+The second moment of area for the rectangular cross section was calculated as:
+
+$$
+I=\frac{bh^3}{12}
+$$
+
+The maximum normal stress and load point deflection were calculated using:
+
+$$
+\sigma_{\max}=\frac{6T}{bh^2}
+$$
+
+$$
+\delta=\frac{4TL^2}{Ebh^3}
+$$
+
+### Baseline Results
+
+| Parameter | Baseline Design |
+|---|---:|
+| Material | M42 steel |
+| Lever arm length | 16 in |
+| Handle width | 0.45 in |
+| Handle thickness | 0.50 in |
+| Applied force | 37.5 lbf |
+| Maximum normal stress | 35,556 psi |
+| Load point deflection | 0.421 in |
+| Static strength safety factor | 10.41 |
+| Crack growth safety factor | 1.06 |
+| Fatigue safety factor | 4.22 |
+| Estimated weight | 1.044 lb |
+| Estimated material cost | $6.26 |
+
+Although the baseline design satisfied the static strength and fatigue requirements, it did not satisfy the minimum deflection or crack growth safety factor requirements.
+
+The relatively high Young's modulus of M42 steel limited the deflection of the wrench, reducing its sensitivity. These limitations motivated the investigation of alternative materials and handle dimensions.
+
+### Baseline Finite Element Analysis
+
+Finite element analysis was used to investigate the behavior of the baseline geometry and compare its stress and displacement results with the analytical calculations.
+
+The analytical model assumes idealized beam geometry, while the FEM model accounts for the three-dimensional geometry and the constraints applied to the square drive.
+
+<!-- Insert separate baseline FEM results and comparison here. -->
+
+---
+
+## 2. Improved Design
+
+### Material Selection
+
+Granta EduPack was used to investigate alternative materials based on stiffness, strength, fracture toughness, fatigue resistance, density, cost, and environmental properties.
+
+7050-T7451 aluminum was selected because its lower Young's modulus allows for greater deflection under loading while its mechanical properties provide sufficient strength for the nominal bending stresses of the proposed handle.
+
+Its relatively low density, machinability, and corrosion resistance were also considered during material selection.
+
+| Material Property | 7050-T7451 Aluminum |
+|---|---:|
+| Young's modulus | 10.5 Mpsi |
+| Poisson's ratio | 0.33 |
+| Yield strength | 57 ksi |
+| Ultimate tensile strength | 70 ksi |
+| Fracture toughness | 21 ksi√in |
+| Fatigue strength at 100,000 cycles | 27 ksi |
+| Density | 0.101 lb/in³ |
+| Material cost per unit volume | $0.298/in³ |
+| Machinability | Good |
+| Freshwater resistance | Excellent |
+| Recyclability | Yes |
+
+### Design Development
+
+MATLAB was used to investigate the relationship between the handle dimensions, material properties, and mechanical performance of the wrench.
+
+Increasing the handle length increased the deflection without increasing the nominal maximum bending stress under a constant applied torque. Increasing the cross-sectional dimensions reduced the bending stress but also reduced the deflection.
+
+The final handle dimensions were selected by balancing these competing design requirements.
+
+| Geometric Parameter | Baseline | Improved |
+|---|---:|---:|
+| Lever arm length | 16 in | 20 in |
+| Handle width | 0.45 in | 0.40 in |
+| Handle thickness | 0.50 in | 1.40 in |
+| Square drive width | 0.375 in | 0.375 in |
+
+### Analytical Safety Factor Calculations
+
+The safety factor against yielding was calculated using:
+
+$$
+SF_y=\frac{\sigma_y}{\sigma_{\max}}
+$$
+
+The stress intensity factor was calculated using an assumed crack depth of 0.04 inches and a geometry correction factor of 1.12:
+
+$$
+K_I=1.12\sigma_{\max}\sqrt{\pi a}
+$$
+
+The safety factor against crack growth was calculated as:
+
+$$
+SF_K=\frac{K_{IC}}{K_I}
+$$
+
+For fully reversed loading, the fatigue safety factor was calculated as:
+
+$$
+SF_f=\frac{S_f}{\sigma_{\max}}
+$$
+
+### Improved Analytical Results
+
+| Parameter | Calculated | Required | Status |
+|---|---:|---:|:---:|
+| Load point deflection | 1.020 in | ≥ 1.0 in | Pass |
+| Yield safety factor | 3.55 | ≥ 2.0 | Pass |
+| Crack growth safety factor | 3.29 | ≥ 2.0 | Pass |
+| Fatigue safety factor | 1.68 | ≥ 1.5 | Pass |
+
+The improved design satisfied all four analytical design requirements. Fatigue was the governing strength constraint, while the minimum deflection requirement limited the stiffness of the handle.
+
+---
+
+## 3. Computer-Aided Design
+
+The improved torque wrench was modeled in Autodesk Fusion using the dimensions determined through analytical calculations.
+
+The CAD model consisted of a rectangular handle and a 3/8-inch square drive. The geometry of the square drive was divided to represent the portion constrained during finite element analysis.
+
+![Isometric CAD model of the improved torque wrench]({{ "/assets/images/torque-wrench/CAD1.webp" | relative_url }})
+
+*Figure 1. CAD model of the improved torque wrench developed in Autodesk Fusion.*
+
+### Engineering Design Files
+
+The original CAD geometry and dimensioned engineering drawing are available below.
+
+- <a href="{{ '/assets/files/torque-wrench/TorqueWrench.step' | relative_url }}" download>Download 3D CAD Model (.STEP)</a>
+- <a href="{{ '/assets/files/torque-wrench/TorqueWrenchDrawing.pdf' | relative_url }}" download>Download Engineering Drawing (.PDF)</a>
+- <a href="{{ '/assets/files/torque-wrench/TorqueWrenchDrawing.pdf' | relative_url }}" target="_blank" rel="noopener">View Engineering Drawing</a>
+
+---
+
+## 4. Finite Element Analysis
+
+The improved CAD model was imported into ANSYS Mechanical to evaluate its structural behavior under the rated torque.
+
+A static structural analysis was conducted to determine the normal stress distribution, load point deformation, and localized stress concentrations.
+
+### Loads and Boundary Conditions
+
+![Displacement boundary condition applied to the square drive]({{ "/assets/images/torque-wrench/boundaryConditions.webp" | relative_url }}){: .inline-image-r style="width: 250px"}
+
+The upper 0.4 inches of the square drive were constrained to represent the clamped portion of the wrench. Displacements in the X, Y, and Z directions were set to zero on the selected faces.
+
+The applied force was calculated from the rated torque and the improved lever arm length:
+
+$$
+F=\frac{600}{20}=30\text{ lbf}
+$$
+
+A transverse force of 30 lbf was applied in the negative Y-direction at the end of the handle.
+
+<div style="clear: both;"></div>
+
+![Applied force at the load point]({{ "/assets/images/torque-wrench/load.webp" | relative_url }}){: .inline-image-l style="width: 250px"}
+
+The applied force generated a bending moment along the handle, producing tensile and compressive normal stresses on opposite sides of the wrench.
+
+The loading and boundary conditions were intended to represent the operating conditions specified in the design assignment.
+
+<div style="clear: both;"></div>
+
+![Overview of the applied force]({{ "/assets/images/torque-wrench/loadZoomedOut.webp" | relative_url }})
+
+*Figure 2. Overview of the transverse force applied at the end of the torque wrench.*
+
+### Mesh Generation
+
+A finite element mesh was generated throughout the geometry, with additional refinement near the square drive connection.
+
+![Finite element mesh]({{ "/assets/images/torque-wrench/mesh.webp" | relative_url }})
+
+*Figure 3. Finite element mesh of the improved torque wrench.*
+
+![Local mesh refinement near the square drive]({{ "/assets/images/torque-wrench/meshZoom.webp" | relative_url }}){: .inline-image-r style="width: 400px"}
+
+The connection between the square drive and the handle was refined because the abrupt change in geometry was expected to produce localized stress concentrations.
+
+| Mesh Parameter | Value |
+|---|---:|
+| Global element size | 0.25 in |
+| Number of nodes | 5,827 |
+| Number of elements | 2,925 |
+
+Local mesh refinement allowed the stress distribution near the drive connection to be examined in greater detail.
+
+<div style="clear: both;"></div>
+
+---
+
+## 5. Normal Stress Analysis
+
+The normal stress in the longitudinal X-direction was evaluated to investigate the bending stresses generated throughout the wrench.
+
+![Normal stress distribution throughout the torque wrench]({{ "/assets/images/torque-wrench/normalStress.webp" | relative_url }})
+
+*Figure 4. Longitudinal normal stress distribution under the rated torque.*
+
+The maximum tensile normal stress obtained from the FEM analysis was 90,916 psi, while the maximum compressive normal stress had a magnitude of 102,640 psi.
+
+Both extreme stresses occurred near the connection between the square drive and the handle.
+
+### Localized Stress Concentrations
+
+![Localized stress concentration at the square drive connection]({{ "/assets/images/torque-wrench/normalStressZoomed.webp" | relative_url }})
+
+*Figure 5. Localized normal stress concentrations near the square drive connection.*
+
+The FEM maximum normal stress was significantly higher than the analytical prediction because the simplified beam model did not account for the abrupt geometric transition between the square drive and the handle.
+
+The sharp corners and constrained geometry may also introduce stress singularities that affect the calculated peak stress.
+
+These results identified the square drive connection as an area requiring further investigation and potential design improvement.
+
+### Stress Distribution Along the Handle
+
+To investigate the bending stress independently of the localized peak stresses, a stress path was created along the handle.
+
+![Normal stress distribution along the handle]({{ "/assets/images/torque-wrench/normalStressLine.webp" | relative_url }})
+
+*Figure 6. Longitudinal normal stress distribution along the selected handle path.*
+
+The normal stress along the handle decreased approximately linearly toward the load point, which was consistent with the expected bending moment distribution of a cantilever beam.
+
+The maximum normal stress along the selected path was 15,271 psi, compared with the analytical prediction of 16,071 psi.
+
+| Stress Parameter | Result |
+|---|---:|
+| Analytical maximum bending stress | 16,071 psi |
+| FEM maximum stress along selected path | 15,271 psi |
+| Relative difference | 4.98% |
+| FEM global maximum tensile normal stress | 90,916 psi |
+| FEM global minimum normal stress | -102,640 psi |
+
+The relatively small difference between the analytical prediction and the stress path results demonstrated that the simplified beam model provided a reasonable approximation of the nominal bending behavior of the handle.
+
+However, the analytical model did not capture the localized stress concentrations present at the square drive connection.
+
+---
+
+## 6. Deformation Analysis
+
+The total deformation of the improved torque wrench was evaluated to determine whether the design satisfied the minimum displacement requirement.
+
+![Total deformation of the improved torque wrench]({{ "/assets/images/torque-wrench/deformation.webp" | relative_url }})
+
+*Figure 7. Total deformation distribution under the rated torque.*
+
+The maximum total deformation obtained from the FEM analysis was 1.285 inches and occurred at the end of the handle.
+
+The deformation increased gradually along the length of the wrench, with zero displacement at the constrained portion of the square drive.
+
+![Top view of torque wrench deformation]({{ "/assets/images/torque-wrench/topViewDeformation.webp" | relative_url }})
+
+*Figure 8. Top view of the deformed and undeformed torque wrench.*
+
+| Deformation Parameter | Result |
+|---|---:|
+| Required minimum deflection | 1.000 in |
+| Analytical deflection | 1.020 in |
+| FEM maximum total deformation | 1.285 in |
+| Relative difference | 25.9% |
+
+The FEM deformation was greater than the analytical prediction. This difference may be attributed to the simplified geometry and idealized support conditions assumed in the analytical model, which do not account for the additional compliance of the square drive connection.
+
+Both results exceeded the minimum displacement requirement of one inch, using maximum total deformation as an approximation of the FEM load point deflection.
+
+---
+
+## 7. Equivalent Elastic Strain
+
+![Equivalent elastic strain at the square drive connection]({{ "/assets/images/torque-wrench/equivalentElasticStrain.webp" | relative_url }}){: .inline-image-r style="width: 400px"}
+
+Equivalent elastic strain was also examined to investigate the localized deformation near the square drive connection.
+
+The maximum equivalent elastic strain was 0.011808 in/in and occurred near the same geometric transition where the highest normal stresses were observed.
+
+The concentration of both stress and strain in this region further identified the connection as a potential area of weakness.
+
+Because the analysis assumed linear elastic material behavior, these localized results require further investigation before the actual material response can be determined.
+
+<div style="clear: both;"></div>
+
+---
+
+## 8. Weight, Cost, and Environmental Considerations
+
+In addition to mechanical performance, the improved design was evaluated based on material cost, weight, manufacturing considerations, and environmental impact.
+
+The estimated handle volume was calculated using:
+
+$$
+V=Lbh
+$$
+
+The estimated weight and material cost were calculated from the material density and cost per unit volume.
+
+| Parameter | Baseline Design | Improved Design |
+|---|---:|---:|
+| Material | M42 steel | 7050-T7451 aluminum |
+| Estimated handle weight | 1.044 lb | 1.131 lb |
+| Estimated material cost | $6.26 | $3.34 |
+| Analytical deflection | 0.421 in | 1.020 in |
+
+Although aluminum has a lower density than steel, the increased cross-sectional area and length of the improved design resulted in a slightly heavier handle.
+
+However, the estimated material cost was reduced by approximately 47%.
+
+These estimates are based on the simplified rectangular handle volume and do not include the additional drive geometry, machining costs, or manufacturing waste.
+
+### Recyclability
+
+7050-T7451 aluminum is recyclable, allowing the material to be recovered and reused at the end of the product's life.
+
+### Machinability
+
+The selected aluminum alloy has good machinability, making it suitable for conventional machining processes. The relatively simple geometry of the wrench also reduces manufacturing complexity.
+
+### Corrosion Resistance
+
+The selected material has excellent freshwater corrosion resistance according to the material selection data. This is beneficial for a tool that may be exposed to moisture during use and storage.
+
+---
+
+## 9. Final Design Evaluation
+
+The improved design was compared with the baseline design to evaluate the effectiveness of the changes in material and geometry.
+
+| Performance Metric | Baseline | Improved |
+|---|---:|---:|
+| Analytical normal stress | 35.56 ksi | 16.07 ksi |
+| Analytical deflection | 0.421 in | 1.020 in |
+| Static strength safety factor | 10.41 | 3.55 |
+| Crack growth safety factor | 1.06 | 3.29 |
+| Fatigue safety factor | 4.22 | 1.68 |
+| Estimated material cost | $6.26 | $3.34 |
+
+The improved design increased the analytical deflection by approximately 142% and reduced the nominal bending stress by approximately 55%.
+
+The sensitivity of the torque wrench was calculated as the displacement per unit of applied torque:
+
+$$
+S=\frac{\delta}{T}
+$$
+
+| Sensitivity | Result (in/in-lbf) |
+|---|---:|
+| Baseline analytical sensitivity | 0.000702 |
+| Improved analytical sensitivity | 0.001700 |
+| Improved FEM sensitivity estimate | 0.002142 |
+
+The increased sensitivity allows a greater displacement to be observed for the same applied torque.
+
+While the improved design satisfied all analytical requirements, the FEM analysis identified significant localized stress concentrations near the square drive connection. Therefore, additional refinement and validation would be required before the design could be considered ready for manufacturing.
+
+Potential improvements include:
+
+- Adding fillets at the square drive connection.
+- Modifying the geometry surrounding the square drive.
+- Conducting a mesh convergence study.
+- Investigating localized yielding and fatigue behavior.
+- Evaluating alternative drive materials and manufacturing methods.
+- Manufacturing and experimentally testing a prototype.
+
+---
+
+## 10. Engineering Reflection
+
+### Additional Design Considerations
+
+If the torque wrench were to be manufactured and sold commercially, additional considerations would include manufacturing tolerances, ergonomics, calibration accuracy, wear resistance, product safety, and long-term reliability.
+
+The appearance and comfort of the handle would also influence the usability of the product.
+
+### Additional Knowledge and Skills
+
+Further knowledge of manufacturing processes, nonlinear material behavior, fatigue testing, fracture mechanics, and product certification would be necessary to fully develop and validate the design.
+
+Experimental testing would also be required to determine whether the analytical and numerical predictions accurately represent the behavior of the physical wrench.
+
+### Acquiring Engineering Knowledge
+
+Beyond online resources, additional engineering knowledge could be obtained through technical standards, engineering handbooks, published research, material suppliers, manufacturing specialists, and experienced engineers.
+
+Consulting these resources would help ensure that design decisions are supported by reliable information and established engineering practices.
+
+### Lifelong Learning
+
+This project demonstrated the importance of continuously developing engineering knowledge and skills. Although analytical calculations provided a useful starting point, finite element analysis revealed additional mechanical behavior that was not captured by the simplified model.
+
+As an engineer, I hope to continue developing my technical skills through hands-on projects, collaboration, experimentation, and learning new engineering tools.
+
+---
+
+## Key Takeaways
+
+This project allowed me to apply mechanics of materials concepts to a complete engineering design process, from material selection and analytical calculations to CAD modeling and finite element analysis.
+
+One of the most important takeaways was understanding the relationship between stiffness, strength, geometry, and sensitivity. I also gained a better understanding of the limitations of simplified analytical models and the importance of evaluating localized stresses in complex geometries.
+
+The project strengthened my experience with MATLAB, Autodesk Fusion, ANSYS Mechanical, and Granta EduPack while demonstrating the importance of balancing mechanical performance, manufacturing considerations, cost, and environmental impact.
+
+## Technical Skills
+
+- Mechanical design and analysis
+- Material selection
+- Engineering optimization
+- Parametric CAD modeling
+- Finite element analysis
+- Stress concentration analysis
+- Fatigue and fracture mechanics
+- MATLAB programming
+- Engineering documentation
