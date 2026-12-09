@@ -226,7 +226,7 @@ Table 1. Mechanical properties of 7050-T7451 aluminum used in the design calcula
 Boundary Conditions
 </h5>
 
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 25px; margin: 20px 0;">
+<div style="display: flex; flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: 25px; margin: 20px 0;">
 
 <div style="flex: 1 1 220px; min-width: 0;">
 
