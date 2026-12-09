@@ -83,7 +83,7 @@ The Baseline Design
 <td>63,568 psi</td>
 </tr>
 <tr>
-<td>Maximum nominal normal stress</td>
+<td>Maximum normal stress</td>
 <td>39,397 psi</td>
 </tr>
 <tr>
@@ -106,9 +106,6 @@ The agreement between the hand-calculated and FEM maximum normal stresses depend
 This difference occurs because the hand calculations assume simplified beam geometry and do not account for local stress concentrations caused by geometric changes and boundary conditions. The peak stress may also be influenced by a stress singularity near the fixed support.
 </p>
 
-<p>
-However, when local stress concentrations are excluded, the FEM predicts a normal stress of 39,397 psi, resulting in a <strong>percent difference of 10.24%</strong>. This difference may be attributed to simplified beam assumptions, while the FEM accounts for the actual three-dimensional geometry and boundary conditions.
-</p>
 
 <h4>2. Comparison of Displacements</h4>
 
@@ -377,13 +374,16 @@ When local stress concentrations are excluded, the maximum normal stress along t
 </thead>
 <tbody>
 <tr>
-<td>Maximum nominal normal stress</td>
+<td>Maximum normal stress</td>
 <td>16,070 psi</td>
 <td>15,271 psi</td>
 </tr>
 <tr>
-<td>Maximum normal stress including local concentrations</td>
-<td>Not captured</td>
+<td>
+Maximum normal stress<br>
+<span style="font-size: 12px; color: #777;">(including local concentrations)</span>
+</td>
+<td>16,070 psi</td>
 <td>90,916 psi</td>
 </tr>
 <tr>
@@ -712,7 +712,7 @@ I = bh<sup>3</sup> / 12
 <tr><td>b</td><td>Handle thickness</td></tr>
 <tr><td>h</td><td>Handle width in the bending direction</td></tr>
 <tr><td>I</td><td>Area moment of inertia</td></tr>
-<tr><td>&sigma;</td><td>Maximum nominal bending stress</td></tr>
+<tr><td>&sigma;</td><td>Maximum bending stress</td></tr>
 <tr><td>&delta;</td><td>Load point deflection</td></tr>
 </tbody>
 </table>
@@ -722,7 +722,7 @@ MATLAB was used to investigate how changes in the handle dimensions and material
 </p>
 
 <p>
-Increasing the lever arm length increases the deflection without increasing the nominal maximum bending stress under a constant applied torque. Increasing the cross-sectional dimensions reduces the bending stress but also reduces the deflection. The design was developed by balancing these competing requirements.
+Increasing the lever arm length increases the deflection without increasing the maximum bending stress under a constant applied torque. Increasing the cross-sectional dimensions reduces the bending stress but also reduces the deflection. The design was developed by balancing these competing requirements.
 </p>
 
 <h3 style="margin-top: 35px;">Safety Factor Verification</h3>
@@ -760,7 +760,7 @@ An initial crack depth of 0.04 inches was assumed. An approximate edge-crack geo
 <h4>Fatigue Stress Safety Factor</h4>
 
 <p>
-Under fully reversed nominal bending, the alternating stress is equal to the maximum nominal bending stress. Using the selected fatigue strength of 27 ksi:
+Under fully reversed bending, the alternating stress is equal to the maximum bending stress. Using the selected fatigue strength of 27 ksi:
 </p>
 
 <div style="background: rgba(128,128,128,0.07); padding: 15px; text-align: center; margin: 15px 0;">
@@ -840,7 +840,7 @@ The highest localized normal stress occurred near the connection between the squ
 </p>
 
 <p>
-A stress path was created along the handle to investigate the nominal bending stress independently of the localized peak stresses.
+A stress path was created along the handle to investigate the bending stress independently of the localized peak stresses.
 </p>
 
 <figure style="margin: 25px 0; text-align: center;">
@@ -853,7 +853,7 @@ Figure 11. Normal stress distribution along the selected handle path.
 </figure>
 
 <p>
-The nominal FEM stress of 15,271 psi agrees closely with the analytical stress of 16,070 psi. This supports the use of the simplified beam model for preliminary design. However, the localized peak stress indicates that the square drive connection requires further investigation.
+The FEM stress of 15,271 psi agrees closely with the analytical stress of 16,070 psi. This supports the use of the simplified beam model for preliminary design. However, the localized peak stress indicates that the square drive connection requires further investigation.
 </p>
 
 <h3 style="margin-top: 35px;">Deformation Analysis</h3>
