@@ -10,9 +10,17 @@ image: /assets/images/materialsDesignProjectFiles/cover.png
 
 <div style="font-family: inherit; line-height: 1.7; width: 100%;">
 
-<p style="font-size: 12px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 25px;">
+
+<p style="font-size: 12px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 15px;">
 CORNELL UNIVERSITY | MAE 3270 | FALL 2026
 </p>
+
+<p style="font-size: 15px; line-height: 1.8; margin-bottom: 20px;">
+For my Mechanics of Materials final design project, I designed and analyzed a horizontally indicating torque wrench rated for 600 in-lbf. Using MATLAB, Autodesk Fusion, ANSYS Mechanical, and Granta EduPack, I explored how material selection and geometry affect strength, deflection, sensitivity, and cost.
+</p>
+
+<div style="clear: both;"></div>
+
 
 <!-- ========================================= -->
 <!-- THE BASELINE DESIGN -->
