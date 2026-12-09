@@ -3,7 +3,7 @@ layout: project
 title: Torque Wrench Design and Optimization
 description: Mechanical Design, Material Selection, and Finite Element Analysis
 technologies: [MATLAB, Autodesk Fusion, ANSYS Mechanical, Granta EduPack]
-image: /assets/images/materialsDesignProjectFiles/CAD1.png
+image: /assets/images/materialsDesignProjectFiles/cover.png
 ---
 
 <style>
