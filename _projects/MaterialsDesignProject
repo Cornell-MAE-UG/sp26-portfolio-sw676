@@ -304,10 +304,15 @@ Figure 4. Transverse force applied to the wrench.
 
 </figure>
 
-<figure style="margin: 0; text-align: center;">
+
+</div>
+
+</div>
+
+<figure style="margin: 25px 0; text-align: center; width: 100%;">
 
 <a href="{{ tw }}loadZoomedOut.png">
-<img src="{{ tw }}loadZoomedOut.png" alt="Overall loading configuration" style="width: 100%; height: auto;">
+<img src="{{ tw }}loadZoomedOut.png" alt="Overall loading configuration" style="width: 100%; max-width: 100%; height: auto;">
 </a>
 
 <figcaption style="font-size: 13px; color: #777; margin-top: 8px;">
@@ -316,9 +321,6 @@ Figure 5. Overall loading configuration of the finite element model.
 
 </figure>
 
-</div>
-
-</div>
 
 <h4 style="margin-top: 30px;">4. Maximum Normal Stress Contour</h4>
 
