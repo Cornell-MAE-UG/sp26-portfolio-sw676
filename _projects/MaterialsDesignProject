@@ -547,11 +547,7 @@ The calculated cost represents only the raw material contained in the estimated 
 </h5>
 
 <p>
-Beyond the factors considered in this project, I would consider manufacturing waste, energy consumption, material availability, labor costs, and production efficiency. From a safety perspective, I would evaluate the effects of unexpected overloading, long-term durability, and calibration accuracy.
-</p>
-
-<p>
-One of the main areas for improvement in my design is the localized stress concentration near the connection between the handle and the square drive. I would investigate incorporating fillets, lofted transitions, and smoother changes in cross-sectional geometry to reduce these stresses and potentially improve fatigue life. I would also consider ergonomics, grip comfort, surface finish, and overall appearance to make the wrench more practical and appealing to consumers.
+Beyond the factors considered in this project, I would consider manufacturing waste, energy consumption, material availability, labor costs, and production efficiency. From a safety perspective, I would consider unexpected overloading, long-term durability, and calibration accuracy. I would also investigate ways to reduce the stress concentrations observed in the FEM analysis by incorporating fillets, lofted transitions, and smoother changes in cross-sectional geometry, particularly near the connection between the handle and the square drive. These modifications could improve the structural integrity and fatigue life of the wrench. Additionally, I would consider ergonomics, grip comfort, surface finish, and overall appearance to make the wrench more appealing and practical for consumers.
 </p>
 
 <h5 style="margin-top: 25px;">
@@ -559,11 +555,7 @@ One of the main areas for improvement in my design is the localized stress conce
 </h5>
 
 <p>
-I would need a better understanding of manufacturing processes, material processing, machining tolerances, and quality control. Although I calculated the raw material cost, I would also need to account for machining, labor, tooling, and other production expenses to determine whether the design is economically feasible.
-</p>
-
-<p>
-Additionally, I would need to become familiar with industry standards for torque wrenches and develop experimental testing procedures to evaluate calibration accuracy, strength, and fatigue resistance. Physical testing would also help validate my FEM results and determine how significant the localized stress concentrations are in practice.
+I would need a better understanding of manufacturing processes, material processing, machining tolerances, and quality control. I would also need to investigate industry standards for torque wrenches, supplier pricing, and manufacturing costs to determine whether the design is economically feasible. Additionally, I would need to develop an experimental testing procedure to validate the accuracy, strength, and fatigue resistance of the design and determine whether the stress concentrations observed in the FEM analysis would be a concern in practice.
 </p>
 
 <h5 style="margin-top: 25px;">
@@ -571,11 +563,7 @@ Additionally, I would need to become familiar with industry standards for torque
 </h5>
 
 <p>
-I would consult engineering textbooks, published research, industry standards, and technical documentation provided by material suppliers and manufacturers. I would also seek guidance from experienced engineers and machinists who have practical knowledge of product design and manufacturing.
-</p>
-
-<p>
-I believe hands-on experience would be especially valuable. Building prototypes, conducting experiments, and working directly with manufacturing equipment would help me develop practical skills and identify challenges that may not be apparent through analytical calculations or simulations alone.
+I would consult engineering textbooks, published research, industry standards, and technical documentation provided by material suppliers and manufacturers. I would also seek guidance from experienced engineers and machinists who have practical knowledge of product design and manufacturing. Hands-on experience through prototyping, experimental testing, and working directly with manufacturing equipment would help me develop skills and gain a better understanding of the practical challenges that may not be apparent through research alone.
 </p>
 
 <h5 style="margin-top: 25px;">
@@ -583,12 +571,9 @@ I believe hands-on experience would be especially valuable. Building prototypes,
 </h5>
 
 <p>
-Lifelong learning is essential because engineers are constantly faced with new problems, technologies, materials, and design requirements. This project showed me that satisfying analytical design requirements does not necessarily mean that a design is ready for manufacturing. Although my analytical calculations indicated that the design met the requirements, FEM analysis revealed localized stress concentrations that required further consideration.
+Lifelong learning is essential because engineers are constantly faced with new problems, technologies, materials, and design requirements. This project demonstrated that even when a design satisfies analytical requirements, further analysis can reveal issues that were not initially considered, such as localized stress concentrations. It also showed me that engineering design is an iterative process and that there is always room for improvement. Throughout my career, I hope to continue learning through hands-on projects, collaboration with experienced engineers, technical training, and staying informed about advancements in engineering. I also want to remain open to feedback and recognize the limitations of my own knowledge so that I can continue to grow and make better engineering decisions.
 </p>
 
-<p>
-This experience reinforced my understanding that engineering design is an iterative process and that there is always room for improvement. Throughout my career, I hope to continue learning through hands-on projects, collaboration with experienced engineers, technical training, and staying informed about advancements in engineering. I also want to remain open to feedback and recognize the limitations of my own knowledge so that I can continue to grow and make better engineering decisions.
-</p>
 
 
 <!-- ========================================= -->
