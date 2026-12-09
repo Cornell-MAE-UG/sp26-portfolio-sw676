@@ -101,23 +101,20 @@ The Baseline Design
 <h4>1. Comparison of Maximum Normal Stresses</h4>
 
 <p>
-The agreement between the hand-calculated and FEM maximum normal stresses depends on whether local stress concentrations are considered. The FEM predicts a maximum normal stress of 63,568 psi, which is significantly higher than the hand-calculated value of 35,560 psi.
+The comparison between the hand-calculated and FEM maximum normal stresses depends on whether localized stress concentrations are considered. The FEM predicts a maximum normal stress of 63,568 psi, which is significantly higher than the hand-calculated value of 35,560 psi. This difference occurs because the hand calculations assume simplified beam geometry and do not account for localized stress concentrations caused by geometric transitions and boundary conditions. The peak stress may also be influenced by a stress singularity near the fixed support.
 </p>
 
 <p>
-This difference occurs because the hand calculations assume simplified beam geometry and do not account for local stress concentrations caused by geometric changes and boundary conditions. The peak stress may also be influenced by a stress singularity near the fixed support.
+However, when localized stress concentrations are excluded, the FEM predicts a maximum normal stress of 39,397 psi, resulting in a percent difference of 10.24%. The relatively close agreement suggests that the hand calculations provide a reasonable approximation of the nominal bending stress. The remaining difference may be attributed to the simplified beam assumptions used in the analytical model.
 </p>
 
 
 <h4>2. Comparison of Displacements</h4>
 
 <p>
-The FEM predicts a slightly larger displacement of 0.46502 in compared to the hand-calculated displacement of 0.421 in, resulting in a <strong>percent difference of 9.94%</strong>.
+The FEM predicts a load-point displacement of 0.46502 in, compared to the hand-calculated displacement of 0.421 in, resulting in a percent difference of 9.94%. The larger displacement predicted by the FEM may be attributed to the simplified beam assumptions used in the hand calculations, which neglect variations in cross-sectional geometry and shear deformation. In contrast, the FEM accounts for the three-dimensional geometry, load distribution, and boundary conditions of the wrench. Despite these differences, the two results are in relatively close agreement.
 </p>
 
-<p>
-This difference may be attributed to the simplified beam geometry assumed in the hand calculations, which neglects variations in cross-sectional geometry and shear deformation. The FEM accounts for the actual three-dimensional geometry and load distribution of the wrench, which may result in greater flexibility and displacement.
-</p>
 
 <!-- ========================================= -->
 <!-- MY DESIGN -->
