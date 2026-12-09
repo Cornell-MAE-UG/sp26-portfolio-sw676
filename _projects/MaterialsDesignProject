@@ -26,17 +26,28 @@ For my Mechanics of Materials final design project, I designed and analyzed a ho
 <!-- THE BASELINE DESIGN -->
 <!-- ========================================= -->
 
-<h2 style="color: #B31B1B; margin-top: 30px; border-bottom: 2px solid #B31B1B; padding-bottom: 8px;">
+
+<h2 style="color: #B31B1B; margin-top: 30px; border-bottom: 2px solid #B31B1B; padding-bottom: 8px; clear: both;">
 The Baseline Design
 </h2>
+
+<p><strong>Material:</strong> M42 Steel</p>
+
+<p><strong>Dimensions:</strong></p>
+
+<ul>
+<li>Lever arm length, L = 16 in</li>
+<li>Handle width, h = 0.45 in</li>
+<li>Handle thickness, b = 0.50 in</li>
+</ul>
+
+<p><strong>Applied torque:</strong> 600 in-lbf</p>
+
+<p><strong>Applied force:</strong> 37.5 lbf</p>
 
 <h3 style="margin-top: 25px;">Results</h3>
 
 <h4>1. Hand Calculation Results</h4>
-
-<p>
-The provided baseline design consisted of an M42 steel torque wrench with a lever arm length of 16 inches, a handle width of 0.45 inches, and a thickness of 0.50 inches.
-</p>
 
 <table class="table table-bordered" style="width: 100%; margin: 20px 0;">
 <thead>
@@ -58,10 +69,6 @@ The provided baseline design consisted of an M42 steel torque wrench with a leve
 </table>
 
 <h4>2. FEM Calculation Results</h4>
-
-<p>
-The baseline design was imported into ANSYS Mechanical and evaluated under the rated torque of 600 in-lbf.
-</p>
 
 <table class="table table-bordered" style="width: 100%; margin: 20px 0;">
 <thead>
@@ -85,6 +92,7 @@ The baseline design was imported into ANSYS Mechanical and evaluated under the r
 </tr>
 </tbody>
 </table>
+
 
 <h3 style="margin-top: 30px;">Questions</h3>
 
