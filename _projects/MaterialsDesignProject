@@ -346,7 +346,7 @@ Normal Stress Excluding Local Stress Concentrations
 </h5>
 
 <p>
-To compare the FEM results with the analytical calculations, the normal stress was evaluated along a selected path on the handle, excluding the localized stress concentrations near the square drive connection.
+Normal stress evaluated along a selected path on the handle, excluding the localized stress concentrations near the square drive connection.
 </p>
 
 <figure style="margin: 25px 0; text-align: center;">
