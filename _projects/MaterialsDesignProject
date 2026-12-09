@@ -322,9 +322,6 @@ Figure 5. Overall loading configuration of the finite element model.
 
 <h4 style="margin-top: 30px;">4. Maximum Normal Stress Contour</h4>
 
-<p>
-The normal stress distribution was evaluated to identify bending stresses and localized stress concentrations throughout the torque wrench.
-</p>
 
 <figure style="margin: 25px 0; text-align: center;">
 <a href="{{ tw }}normalStress.png">
