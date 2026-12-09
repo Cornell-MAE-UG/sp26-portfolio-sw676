@@ -3,24 +3,31 @@ layout: project
 title: Torque Wrench Design and Optimization
 description: Mechanical Design, Material Selection, and Finite Element Analysis
 technologies: [MATLAB, Autodesk Fusion, ANSYS Mechanical, Granta EduPack]
-image: /assets/images/materialsDesignProjectFiles/CAD1.webp
+image: /assets/images/materialsDesignProjectFiles/CAD1.png
 ---
 
 <style>
+
 .tw-project {
+    font-family: inherit;
     line-height: 1.75;
+    max-width: 100%;
 }
 
 .tw-project h2 {
-    margin-top: 42px;
+    font-size: 26px;
+    font-weight: 650;
+    margin-top: 45px;
+    margin-bottom: 20px;
     padding-bottom: 10px;
     border-bottom: 2px solid #B31B1B;
-    font-size: 26px;
 }
 
 .tw-project h3 {
-    margin-top: 26px;
     font-size: 19px;
+    font-weight: 600;
+    margin-top: 28px;
+    margin-bottom: 12px;
 }
 
 .tw-project p {
@@ -28,65 +35,89 @@ image: /assets/images/materialsDesignProjectFiles/CAD1.webp
 }
 
 .tw-eyebrow {
-    color: #B31B1B;
     font-size: 12px;
-    font-weight: 700;
     letter-spacing: 1.8px;
+    font-weight: 700;
+    color: #B31B1B;
     text-transform: uppercase;
 }
 
-.tw-grid {
+.tw-intro {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.tw-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    margin: 24px 0;
+    margin: 30px 0;
 }
 
 .tw-stat {
     border-top: 3px solid #B31B1B;
-    padding: 16px 10px;
+    padding: 15px 0;
 }
 
 .tw-number {
-    color: #B31B1B;
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 700;
+    color: #B31B1B;
     line-height: 1.3;
 }
 
 .tw-stat-label {
     font-size: 14px;
     font-weight: 600;
+    margin-top: 5px;
 }
 
 .tw-note {
     font-size: 12px;
     opacity: 0.75;
+    line-height: 1.5;
+}
+
+.tw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+    margin: 22px 0;
 }
 
 .tw-figure {
-    margin: 25px 0;
+    margin: 24px 0;
+}
+
+.tw-grid .tw-figure {
+    margin: 0;
 }
 
 .tw-figure img {
-    width: 100%;
-    border-radius: 5px;
     display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    object-fit: contain;
 }
 
 .tw-caption {
-    text-align: center;
     font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
     font-style: italic;
     opacity: 0.8;
     margin-top: 10px;
-    line-height: 1.5;
 }
 
 .tw-card {
     border: 1px solid rgba(128,128,128,0.35);
     border-radius: 6px;
     padding: 20px;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .tw-card h3 {
@@ -95,9 +126,8 @@ image: /assets/images/materialsDesignProjectFiles/CAD1.webp
 
 .tw-insight {
     border-left: 3px solid #B31B1B;
-    background: rgba(128,128,128,0.07);
-    padding: 16px 20px;
-    margin: 24px 0;
+    padding: 12px 20px;
+    margin: 25px 0;
 }
 
 .tw-table-wrap {
@@ -116,46 +146,81 @@ image: /assets/images/materialsDesignProjectFiles/CAD1.webp
     color: white;
     padding: 12px;
     text-align: left;
+    font-weight: 600;
 }
 
 .tw-project td {
     padding: 11px 12px;
-    border-bottom: 1px solid rgba(128,128,128,0.3);
+    border-bottom: 1px solid rgba(128,128,128,0.25);
 }
 
 .tw-project tr:nth-child(even) {
-    background: rgba(128,128,128,0.06);
-}
-
-.tw-button {
-    display: inline-block;
-    padding: 10px 18px;
-    background: #B31B1B;
-    color: white !important;
-    text-decoration: none !important;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 600;
-    margin: 5px 8px 5px 0;
+    background: rgba(128,128,128,0.05);
 }
 
 .tw-equation {
     text-align: center;
-    padding: 12px;
-    font-size: 17px;
     font-family: Georgia, serif;
-    background: rgba(128,128,128,0.07);
-    border-radius: 4px;
+    font-size: 18px;
+    padding: 14px;
     margin: 12px 0;
+    background: rgba(128,128,128,0.06);
+    border-radius: 4px;
+}
+
+.tw-button {
+    display: inline-block;
+    background: #B31B1B;
+    color: white !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin: 5px 6px 5px 0;
+}
+
+.tw-button:hover {
+    background: #891515;
+}
+
+.tw-file {
+    display: block;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(128,128,128,0.25);
+    text-decoration: none !important;
+}
+
+.tw-file:last-child {
+    border-bottom: none;
+}
+
+.tw-file-name {
+    font-weight: 600;
+}
+
+.tw-file-type {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.tw-tags {
+    margin-top: 20px;
 }
 
 .tw-tags span {
     display: inline-block;
+    font-size: 12px;
     border: 1px solid rgba(128,128,128,0.4);
     border-radius: 4px;
     padding: 5px 12px;
     margin: 4px;
-    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .tw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
@@ -163,27 +228,34 @@ image: /assets/images/materialsDesignProjectFiles/CAD1.webp
         grid-template-columns: 1fr;
     }
 
-    .tw-number {
-        font-size: 26px;
-    }
-
     .tw-project h2 {
         font-size: 22px;
     }
+
+    .tw-number {
+        font-size: 25px;
+    }
+
+    .tw-stats {
+        gap: 14px;
+    }
 }
+
 </style>
+
+{% assign tw = '/assets/images/materialsDesignProjectFiles/' | relative_url %}
 
 <div class="tw-project" markdown="1">
 
 <p class="tw-eyebrow">
-Cornell University &nbsp; | &nbsp; MAE 3270 &nbsp; | &nbsp; Fall 2026
+CORNELL UNIVERSITY &nbsp; | &nbsp; MAE 3270 &nbsp; | &nbsp; FALL 2026
 </p>
 
-<p style="font-size:19px; font-weight:500;">
+<p class="tw-intro">
 Mechanical design, material selection, and structural analysis of a horizontally indicating torque wrench.
 </p>
 
-<div class="tw-grid">
+<div class="tw-stats">
 
 <div class="tw-stat">
     <div class="tw-number">600</div>
@@ -193,14 +265,14 @@ Mechanical design, material selection, and structural analysis of a horizontally
 
 <div class="tw-stat">
     <div class="tw-number">1.285 in</div>
-    <div class="tw-stat-label">FEM Deflection</div>
+    <div class="tw-stat-label">FEM Deformation</div>
     <div class="tw-note">Minimum requirement: 1.0 in</div>
 </div>
 
 <div class="tw-stat">
     <div class="tw-number">5.10%</div>
     <div class="tw-stat-label">Nominal Stress Difference</div>
-    <div class="tw-note">Analytical vs. FEM</div>
+    <div class="tw-note">Hand calculations vs. FEM</div>
 </div>
 
 <div class="tw-stat">
@@ -215,19 +287,11 @@ Mechanical design, material selection, and structural analysis of a horizontally
 
 For my Mechanics of Materials final design project, I was tasked with designing a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch square drive and a rated torque of 600 in-lbf.
 
-The objective was to improve the sensitivity of the wrench while maintaining sufficient resistance to yielding, crack growth, and fatigue. Other design considerations included material cost, weight, machinability, recyclability, and corrosion resistance.
+The objective was to improve the sensitivity of the wrench while maintaining sufficient resistance to yielding, crack growth, and fatigue. Additional design considerations included material cost, weight, machinability, recyclability, and corrosion resistance.
 
-<div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/CAD1.webp' | relative_url }}"
-         alt="CAD model of the improved torque wrench">
-    <div class="tw-caption">
-        Figure 1. Improved torque wrench modeled in Autodesk Fusion.
-    </div>
-</div>
+Starting with a provided M42 steel baseline design, I used analytical calculations and MATLAB to investigate how material properties and geometric dimensions affected the mechanical performance of the wrench.
 
-Starting with a provided M42 steel baseline design, I used analytical calculations and MATLAB to investigate how material properties and geometric dimensions affected the performance of the wrench.
-
-I then developed an improved design using 7050-T7451 aluminum, modeled it in Autodesk Fusion, and evaluated its mechanical behavior through finite element analysis in ANSYS Mechanical.
+I then developed an improved design using 7050-T7451 aluminum, modeled it in Autodesk Fusion, and evaluated its structural behavior through finite element analysis in ANSYS Mechanical.
 
 ### Design Requirements
 
@@ -247,15 +311,37 @@ I then developed an improved design using 7050-T7451 aluminum, modeled it in Aut
 
 </div>
 
-## 1. Baseline Design
+## 01. Baseline Design
 
-### Analytical and Finite Element Results
+### Analytical Calculations
 
 The provided baseline design consisted of an M42 steel handle with a lever arm length of 16 inches, a width of 0.45 inches, and a thickness of 0.50 inches.
 
-The wrench was initially modeled as a cantilever beam subjected to a transverse force at the load point. Analytical calculations were performed to determine the maximum bending stress and load point deflection.
+The torque wrench was modeled as a cantilever beam subjected to a transverse force at the load point. The maximum bending stress and load point deflection were determined using the following equations.
 
-The results were then compared with finite element calculations to evaluate the accuracy and limitations of the simplified beam model.
+<div class="tw-grid">
+
+<div>
+    <strong>Maximum Normal Stress</strong>
+    <div class="tw-equation">
+        σ<sub>max</sub> = 6T / (bh²)
+    </div>
+</div>
+
+<div>
+    <strong>Load Point Deflection</strong>
+    <div class="tw-equation">
+        δ = 4TL² / (Ebh³)
+    </div>
+</div>
+
+</div>
+
+Here, T is the applied torque, L is the lever arm length, E is Young's modulus, h is the handle width in the bending direction, and b is the handle thickness.
+
+### Analytical and FEM Results
+
+Finite element analysis was performed on the baseline design to evaluate its structural behavior and compare the numerical results with the analytical predictions.
 
 <div class="tw-table-wrap" markdown="1">
 
@@ -285,17 +371,15 @@ The results were then compared with finite element calculations to evaluate the 
 
 The agreement between the hand-calculated and FEM maximum normal stresses depends on whether local stress concentrations are considered.
 
-The FEM predicts a maximum normal stress of 63,568 psi, which is significantly higher than the hand-calculated value of 35,560 psi. This difference occurs because the hand calculations assume simplified beam geometry and do not account for local stress concentrations caused by geometric changes and boundary conditions.
+The FEM predicts a maximum normal stress of 63,568 psi, which is significantly higher than the hand-calculated value of 35,560 psi. This difference occurs because the hand calculations assume simplified beam geometry and do not account for local stress concentrations caused by geometric changes and boundary conditions. The peak stress may also be influenced by a stress singularity near the fixed support.
 
-The peak stress may also be influenced by a stress singularity near the fixed support.
+However, when local stress concentrations are excluded, the FEM predicts a normal stress of 39,397 psi, resulting in a percent difference of approximately 10.24%.
 
-However, when localized stress concentrations are excluded, the FEM predicts a normal stress of 39,397 psi, resulting in a percent difference of 10.24%.
-
-This closer agreement demonstrates that the analytical model provides a reasonable approximation of the nominal bending stress.
+This difference may be attributed to the simplified beam assumptions, while the FEM accounts for the actual three-dimensional geometry and boundary conditions.
 
 ### Comparison of Load Point Deflection
 
-The FEM predicts a slightly larger displacement of 0.46502 inches compared to the hand-calculated displacement of 0.421 inches, resulting in a percent difference of 9.94%.
+The FEM predicts a slightly larger displacement of 0.46502 inches compared to the hand-calculated displacement of 0.421 inches, resulting in a percent difference of approximately 9.94%.
 
 This difference may be attributed to the simplified beam geometry assumed in the hand calculations, which neglects variations in cross-sectional geometry and shear deformation.
 
@@ -305,11 +389,25 @@ The FEM accounts for the actual three-dimensional geometry and load distribution
 
 **Baseline Design Takeaway**
 
-The baseline design did not satisfy the minimum deflection requirement of one inch. Its relatively high stiffness limited its sensitivity, motivating the investigation of alternative materials and geometric dimensions.
+The baseline design did not satisfy the minimum deflection requirement of one inch or the analytical crack growth safety factor requirement. These limitations motivated the investigation of alternative materials and geometric dimensions.
 
 </div>
 
-## 2. Improved Design
+<div>
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrenchBaseline.step"
+       download>
+        Baseline CAD Model (.STEP) ↓
+    </a>
+
+    <a class="tw-button"
+       href="{{ tw }}baselineANSYS.mechdat"
+       download>
+        Baseline ANSYS Model ↓
+    </a>
+</div>
+
+## 02. Improved Design
 
 ### Material Selection
 
@@ -325,11 +423,11 @@ Its lower elastic modulus compared to steel also allows for greater deflection, 
 |---|---:|
 | Young's modulus, E | 10.5 × 10⁶ psi |
 | Poisson's ratio, ν | 0.33 |
-| Yield strength | 57 ksi |
-| Ultimate tensile strength | 70 ksi |
-| Fracture toughness | 21 ksi√in |
-| Fatigue strength | 27 ksi |
-| Density | 0.101 lb/in³ |
+| Yield strength, S<sub>y</sub> | 57 ksi |
+| Ultimate tensile strength, S<sub>u</sub> | 70 ksi |
+| Fracture toughness, K<sub>IC</sub> | 21 ksi√in |
+| Fatigue strength at 100,000 cycles | 27 ksi |
+| Density, ρ | 0.101 lb/in³ |
 | Material cost | $515/ft³ |
 
 </div>
@@ -340,39 +438,11 @@ Table 1. Material properties used in the design calculations, obtained from Gran
 
 ### Analytical Design Development
 
-MATLAB was used to investigate how changes in the handle dimensions and material properties affected the mechanical performance of the wrench.
+MATLAB was used to investigate how changes in the handle dimensions and material properties affected the mechanical performance of the torque wrench.
 
-The relationship between the applied torque, bending stress, and load point deflection was determined using the following equations.
+Increasing the lever arm length increases the deflection without increasing the nominal maximum bending stress under a constant applied torque. Increasing the cross-sectional dimensions reduces the bending stress but also reduces the deflection.
 
-<div class="tw-grid">
-
-<div class="tw-card">
-
-<h3>Maximum Bending Stress</h3>
-
-<div class="tw-equation">
-σ<sub>max</sub> = 6T / (bh²)
-</div>
-
-Increasing the cross-sectional dimensions reduces the maximum nominal bending stress.
-
-</div>
-
-<div class="tw-card">
-
-<h3>Load Point Deflection</h3>
-
-<div class="tw-equation">
-δ = 4TL² / (Ebh³)
-</div>
-
-Increasing the lever arm length or reducing the material stiffness increases the deflection and sensitivity.
-
-</div>
-
-</div>
-
-The material and geometric dimensions were selected by balancing the competing requirements of strength and flexibility.
+The final design was developed by balancing these competing requirements.
 
 <div class="tw-table-wrap" markdown="1">
 
@@ -388,86 +458,144 @@ The material and geometric dimensions were selected by balancing the competing r
 
 The improved design satisfied all four requirements in the analytical beam model.
 
-### CAD Model and Engineering Drawing
+### CAD Model
 
 The improved torque wrench was modeled in Autodesk Fusion using the dimensions determined through analytical calculations.
 
-The model consisted of a rectangular handle and a 3/8-inch square drive. The square drive geometry was divided to represent the portion constrained during finite element analysis.
+The design consists of a rectangular handle and a 3/8-inch square drive. The square drive geometry was divided to represent the portion constrained during finite element analysis.
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/CAD1.webp' | relative_url }}"
-         alt="Isometric CAD model of the torque wrench">
+
+    <a href="{{ tw }}CAD1.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}CAD1.png"
+             alt="Isometric CAD model of the improved torque wrench"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 2. Isometric view of the improved torque wrench.
+        Figure 1. Isometric CAD model of the improved torque wrench developed in Autodesk Fusion.
     </div>
-</div>
-
-<div class="tw-card">
-
-<p class="tw-eyebrow">Engineering Documentation</p>
-
-<h3>Dimensioned Engineering Drawing</h3>
-
-<p>
-The engineering drawing provides the key geometric dimensions, orthographic views, and isometric representation of the final CAD model.
-</p>
-
-<a class="tw-button"
-   href="{{ '/assets/images/materialsDesignProjectFiles/MAE3270TorqueWrench Drawing.pdf' | relative_url }}"
-   target="_blank" rel="noopener">
-    View Engineering Drawing
-</a>
-
-<a class="tw-button"
-   href="{{ '/assets/images/materialsDesignProjectFiles/MAE3270TorqueWrench Drawing.pdf' | relative_url }}"
-   download>
-    Download PDF ↓
-</a>
 
 </div>
 
-## 3. Finite Element Model
+### Dimensioned Engineering Drawing
 
-### Loads and Boundary Conditions
+The engineering drawing documents the key dimensions of the torque wrench and provides orthographic and isometric views of the improved design.
+
+<div class="tw-figure">
+
+    <a href="{{ tw }}MAE3270TorqueWrenchDimensions.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}MAE3270TorqueWrenchDimensions.png"
+             alt="Dimensioned engineering drawing of the improved torque wrench"
+             style="border:1px solid rgba(128,128,128,0.3);"
+             loading="lazy">
+
+    </a>
+
+    <div class="tw-caption">
+        Figure 2. Dimensioned engineering drawing of the improved torque wrench. Click to enlarge.
+    </div>
+
+</div>
+
+<div style="margin:20px 0;">
+
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrench%20Drawing.pdf"
+       target="_blank" rel="noopener">
+        View Engineering Drawing
+    </a>
+
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrench%20Drawing.pdf"
+       download>
+        Download PDF ↓
+    </a>
+
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrench.step"
+       download>
+        Download CAD Model ↓
+    </a>
+
+</div>
+
+## 03. Finite Element Model
 
 The improved CAD model was imported into ANSYS Mechanical to evaluate its structural behavior under the rated torque.
 
-The applied force was determined from the relationship between torque and lever arm length.
+A static structural analysis was conducted to determine the normal stress distribution, load point deformation, and localized stress concentrations.
+
+### Loads and Boundary Conditions
+
+The applied force was determined from the rated torque and lever arm length:
 
 <div class="tw-equation">
-F = T / L = 600 / 20 = 30 lbf
+    F = T / L = 600 / 20 = 30 lbf
 </div>
 
 A transverse force of 30 lbf was applied in the negative Y-direction at the end of the handle.
 
-The upper 0.4 inches of the square drive were constrained, with displacement in all three directions set to zero.
+The upper 0.4 inches of the square drive were constrained, with displacement in the X, Y, and Z directions set to zero.
 
 <div class="tw-grid">
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/boundaryConditions.webp' | relative_url }}"
-         alt="Displacement constraints on the square drive">
+
+    <a href="{{ tw }}boundaryConditions.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}boundaryConditions.png"
+             alt="Displacement boundary conditions on the square drive"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
         Figure 3(a). Displacement boundary conditions applied to the square drive.
     </div>
+
 </div>
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/load.webp' | relative_url }}"
-         alt="Transverse force applied at the load point">
+
+    <a href="{{ tw }}load.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}load.png"
+             alt="Applied transverse force at the load point"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
         Figure 3(b). Applied transverse force of 30 lbf.
     </div>
+
 </div>
 
 </div>
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/loadZoomedOut.webp' | relative_url }}"
-         alt="Overview of the loading configuration">
+
+    <a href="{{ tw }}loadZoomedOut.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}loadZoomedOut.png"
+             alt="Complete loading configuration of the torque wrench"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 4. Loading configuration of the improved torque wrench.
+        Figure 4. Overview of the loading configuration of the improved torque wrench.
     </div>
+
 </div>
 
 ### Mesh Generation
@@ -476,72 +604,137 @@ A finite element mesh was generated throughout the geometry, with additional ref
 
 This region was refined because the abrupt change in geometry was expected to produce localized stress concentrations.
 
+<div class="tw-figure">
+
+    <a href="{{ tw }}mesh.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}mesh.png"
+             alt="Global finite element mesh of the torque wrench"
+             loading="lazy">
+
+    </a>
+
+    <div class="tw-caption">
+        Figure 5. Global finite element mesh.
+    </div>
+
+</div>
+
 <div class="tw-grid">
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/mesh.webp' | relative_url }}"
-         alt="Global finite element mesh">
+
+    <a href="{{ tw }}meshZoom.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}meshZoom.png"
+             alt="Local mesh refinement near the square drive"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 5(a). Global finite element mesh.
+        Figure 6. Local mesh refinement near the square drive connection.
     </div>
-</div>
-
-<div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/meshZoom.webp' | relative_url }}"
-         alt="Local mesh refinement at the square drive">
-    <div class="tw-caption">
-        Figure 5(b). Local mesh refinement near the drive connection.
-    </div>
-</div>
 
 </div>
 
-<div class="tw-table-wrap" markdown="1">
+<div markdown="1">
 
-| Mesh Parameter | Value |
+**Mesh Specifications**
+
+| Parameter | Value |
 |---|---:|
 | Global element size | 0.25 in |
 | Number of nodes | 5,827 |
 | Number of elements | 2,925 |
 
+Local mesh refinement allowed the stress distribution near the drive connection to be examined in greater detail.
+
 </div>
 
-## 4. Finite Element Results
+</div>
+
+## 04. Finite Element Results
 
 ### Maximum Normal Stress
 
-The longitudinal normal stress distribution was evaluated to investigate the bending stresses generated throughout the wrench.
+The longitudinal normal stress distribution was evaluated to investigate the bending stresses generated throughout the torque wrench.
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/normalStress.webp' | relative_url }}"
-         alt="Longitudinal normal stress contour">
+
+    <a href="{{ tw }}normalStress.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}normalStress.png"
+             alt="Longitudinal normal stress contour of the torque wrench"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 6. Longitudinal normal stress distribution under the rated torque.
+        Figure 7. Longitudinal normal stress distribution under the rated torque.
     </div>
+
 </div>
 
 The maximum tensile normal stress obtained from the FEM analysis was 90,916 psi. The highest localized stresses occurred near the connection between the square drive and the handle.
 
+### Localized Stress Concentrations
+
+<div class="tw-grid">
+
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/normalStressZoomedIn.webp' | relative_url }}"
-         alt="Localized stress concentration at the square drive">
+
+    <a href="{{ tw }}normalStressZoomed.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}normalStressZoomed.png"
+             alt="Localized normal stress concentration at the square drive connection"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 7. Localized normal stress concentrations at the square drive connection.
+        Figure 8. Localized stress concentrations near the square drive connection.
     </div>
+
 </div>
 
-The sharp geometric transition between the square drive and the handle produced a localized stress concentration that was not captured by the analytical beam model.
+<div markdown="1">
+
+<div class="tw-number">90,916 psi</div>
+
+**Maximum Local Tensile Normal Stress**
+
+The sharp geometric transition between the square drive and the handle produced a localized stress concentration that was not captured by the simplified analytical beam model.
+
+The peak stress may also be influenced by a numerical stress singularity near the constrained region.
+
+</div>
+
+</div>
 
 ### Stress Distribution Along the Handle
 
 A stress path was created along the handle to investigate the nominal bending stress independently of the localized peak stresses.
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/normalStressLine.webp' | relative_url }}"
-         alt="Normal stress distribution along the handle">
+
+    <a href="{{ tw }}normalStressLine.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}normalStressLine.png"
+             alt="Normal stress distribution along the selected handle path"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 8. Longitudinal normal stress distribution along the selected handle path.
+        Figure 9. Longitudinal normal stress distribution along the selected handle path.
     </div>
+
 </div>
 
 Away from the square drive connection, the normal stress decreased approximately linearly toward the load point, consistent with the expected bending moment distribution of a cantilever beam.
@@ -582,41 +775,53 @@ The close agreement between the analytical and FEM nominal stresses supports the
 The total deformation of the improved torque wrench was evaluated to determine whether the design satisfied the minimum displacement requirement.
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/deformation.webp' | relative_url }}"
-         alt="Total deformation contour of the torque wrench">
+
+    <a href="{{ tw }}deformation.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}deformation.png"
+             alt="Total deformation contour of the improved torque wrench"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 9. Total deformation distribution under the rated torque.
+        Figure 10. Total deformation distribution under the rated torque.
     </div>
+
 </div>
 
 <div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/topViewDeformation.webp' | relative_url }}"
-         alt="Top view of the deformed torque wrench">
+
+    <a href="{{ tw }}topViewDeformation.png"
+       target="_blank" rel="noopener">
+
+        <img src="{{ tw }}topViewDeformation.png"
+             alt="Top view of the deformed torque wrench"
+             loading="lazy">
+
+    </a>
+
     <div class="tw-caption">
-        Figure 10. Top view showing the deformed and undeformed geometry.
+        Figure 11. Top view of the deformed and undeformed torque wrench geometry.
     </div>
-</div>
-
-The deformation increased along the length of the handle, with the maximum total deformation of 1.285 inches occurring at the load point.
-
-<div class="tw-grid">
-
-<div class="tw-stat">
-    <div class="tw-number">1.0204 in</div>
-    <div class="tw-stat-label">Analytical Deflection</div>
-</div>
-
-<div class="tw-stat">
-    <div class="tw-number">1.285 in</div>
-    <div class="tw-stat-label">FEM Deformation</div>
-</div>
-
-<div class="tw-stat">
-    <div class="tw-number">22.95%</div>
-    <div class="tw-stat-label">Percent Difference</div>
-</div>
 
 </div>
+
+The deformation increased along the length of the handle, with the maximum total deformation of 1.285 inches occurring at the end of the wrench.
+
+<div class="tw-table-wrap" markdown="1">
+
+| Deformation Parameter | Result |
+|---|---:|
+| Minimum required deflection | 1.000 in |
+| Analytical deflection | 1.0204 in |
+| FEM maximum total deformation | 1.285 in |
+| Percent difference | 22.95% |
+
+</div>
+
+### Comparison of Analytical and FEM Displacements
 
 The FEM calculated a larger displacement than the hand calculations, with a percent difference of approximately 22.95%.
 
@@ -624,39 +829,9 @@ This difference may be attributed to the simplified beam geometry assumed in the
 
 The FEM accounts for the actual three-dimensional geometry and load distribution of the wrench, which may result in greater flexibility and displacement.
 
-Using maximum total deformation as an approximation of the load point deflection, both the analytical and FEM results exceeded the minimum displacement requirement of one inch.
+Using the maximum total deformation as an approximation of the load point deflection, both results exceeded the minimum displacement requirement of one inch.
 
-### Additional Strain Analysis
-
-<div class="tw-grid">
-
-<div class="tw-figure">
-    <img src="{{ '/assets/images/materialsDesignProjectFiles/equivalentElasticStrain.webp' | relative_url }}"
-         alt="Equivalent elastic strain near the square drive">
-    <div class="tw-caption">
-        Figure 11. Equivalent elastic strain near the drive connection.
-    </div>
-</div>
-
-<div>
-
-<p>
-Equivalent elastic strain was also examined to investigate the localized deformation near the square drive connection.
-</p>
-
-<p>
-The maximum equivalent elastic strain was 0.011808 in/in and occurred near the same geometric transition where the highest normal stresses were observed.
-</p>
-
-<p>
-These results further identified the drive connection as an area requiring additional design refinement.
-</p>
-
-</div>
-
-</div>
-
-### Summary of Results
+### Summary of Analytical and FEM Results
 
 <div class="tw-table-wrap" markdown="1">
 
@@ -672,69 +847,73 @@ These results further identified the drive connection as an area requiring addit
 
 </div>
 
+<p class="tw-caption">
+Table 2. Comparison of analytical and finite element results for the baseline and improved designs.
+</p>
+
 The improved design demonstrated greater sensitivity and lower nominal bending stress than the baseline design.
 
 However, the increased localized stress at the square drive connection remains an important limitation of the current design.
 
-## 5. Weight, Cost, and Manufacturing Considerations
+<a class="tw-button"
+   href="{{ tw }}designANSYS.mechdat"
+   download>
+    Download Improved ANSYS Model ↓
+</a>
+
+## 05. Weight, Cost, and Manufacturing Considerations
 
 In addition to mechanical performance, the torque wrench was evaluated based on weight, material cost, recyclability, machinability, and corrosion resistance.
 
-The total volume of the wrench was estimated by dividing the geometry into two rectangular sections: the handle and the square drive.
+The total volume of the torque wrench was estimated by dividing the geometry into two rectangular sections: the handle and the square drive.
 
 ### Weight Calculation
 
-<div class="tw-card">
-
-<p class="tw-eyebrow">Geometry and Volume</p>
-
-<p><strong>Handle Volume</strong></p>
+**Handle Volume**
 
 <div class="tw-equation">
-V₁ = (20.25)(0.5)(1.4) = 14.175 in³
+    V₁ = (20.25)(0.5)(1.4) = 14.175 in³
 </div>
 
-<p><strong>Square Drive Volume</strong></p>
+**Square Drive Volume**
 
 <div class="tw-equation">
-V₂ = (0.375)(0.375)(0.5) = 0.0703125 in³
+    V₂ = (0.375)(0.375)(0.5) = 0.0703125 in³
 </div>
 
-<p><strong>Total Volume</strong></p>
+**Total Volume**
 
 <div class="tw-equation">
-V = V₁ + V₂ = 14.2453 in³
+    V = V₁ + V₂ = 14.2453 in³
 </div>
 
-<p><strong>Estimated Weight</strong></p>
+Using the material density of 0.101 lb/in³:
 
 <div class="tw-equation">
-W = ρV = (0.101)(14.2453)
-</div>
-
-<div class="tw-number" style="text-align:center;">
-1.44 lb
-</div>
-
+    W = ρV = (0.101)(14.2453)
 </div>
 
 ### Material Cost Calculation
 
-Using a material cost of $515 per cubic foot, the estimated raw material cost was calculated from the total volume.
-
-<div class="tw-card">
+Using the material cost of $515 per cubic foot:
 
 <div class="tw-equation">
-C = (515 / 1728)(14.2453)
+    C = (515 / 1728)(14.2453)
 </div>
 
-<div class="tw-number" style="text-align:center;">
-$4.25
+<div class="tw-grid">
+
+<div class="tw-stat">
+    <div class="tw-number">1.44 lb</div>
+    <div class="tw-stat-label">Estimated Weight</div>
+    <div class="tw-note">Based on estimated total material volume</div>
 </div>
 
-<p class="tw-caption">
-Estimated raw material cost per torque wrench, excluding manufacturing and machining costs.
-</p>
+<div class="tw-stat">
+    <div class="tw-number">$4.25</div>
+    <div class="tw-stat-label">Estimated Raw Material Cost</div>
+    <div class="tw-note">Excludes machining and manufacturing costs</div>
+</div>
 
 </div>
 
@@ -754,48 +933,26 @@ Estimated raw material cost per torque wrench, excluding manufacturing and machi
 </div>
 
 <p class="tw-caption">
-Table 2. Weight, cost, and manufacturing characteristics of the improved design.
+Table 3. Weight, cost, and manufacturing characteristics of the improved design.
 </p>
 
-<div class="tw-grid">
+**Recyclability**
 
-<div class="tw-card">
-
-<h3>Recyclability</h3>
-
-<p>
 7050-T7451 aluminum is recyclable, allowing the material to be recovered and reused at the end of the product's life.
-</p>
 
-</div>
+**Machinability**
 
-<div class="tw-card">
+The selected aluminum alloy has generally good machinability, making it suitable for conventional machining processes. The relatively simple geometry of the torque wrench also reduces manufacturing complexity.
 
-<h3>Machinability</h3>
+**Corrosion Resistance**
 
-<p>
-The alloy has generally good machinability, making it suitable for conventional machining processes. The relatively simple geometry also reduces manufacturing complexity.
-</p>
-
-</div>
-
-<div class="tw-card">
-
-<h3>Corrosion Resistance</h3>
-
-<p>
 The T7451 temper provides improved resistance to stress corrosion cracking, contributing to the potential durability of the torque wrench.
-</p>
 
-</div>
+Overall, the selected aluminum alloy provides a relatively inexpensive design with favorable manufacturing and environmental characteristics.
 
-</div>
+## 06. Final Design Evaluation
 
-The selected aluminum alloy provides a relatively inexpensive design with favorable manufacturing characteristics. Its recyclability and corrosion resistance were additional considerations during material selection.
-
-## 6. Final Design Evaluation
-
-The improved design increased the deflection of the wrench while reducing the nominal bending stress.
+The improved design was compared with the baseline design to evaluate the effectiveness of the changes in material and geometry.
 
 <div class="tw-grid">
 
@@ -817,21 +974,30 @@ The improved design increased the deflection of the wrench while reducing the no
     <div class="tw-note">Improved-to-baseline deformation ratio</div>
 </div>
 
+<div class="tw-stat">
+    <div class="tw-number">4 / 4</div>
+    <div class="tw-stat-label">Analytical Requirements Satisfied</div>
+    <div class="tw-note">Deflection, yielding, fracture, and fatigue</div>
 </div>
+
+</div>
+
+The improved design increased the sensitivity of the torque wrench while reducing the nominal bending stress.
 
 Although the improved design satisfied the analytical design requirements, the FEM results revealed significant localized stresses at the square drive connection.
 
 Further investigation would be necessary to determine whether these stresses are caused by physical stress concentrations, numerical singularities, or a combination of both.
 
-Potential improvements include:
+### Opportunities for Further Improvement
 
 - Adding fillets at the square drive connection.
 - Modifying the geometry surrounding the square drive.
 - Conducting a mesh convergence study.
-- Investigating localized yielding and fatigue behavior.
+- Evaluating localized yielding and fatigue behavior.
+- Investigating alternative manufacturing methods.
 - Manufacturing and experimentally testing a prototype.
 
-## 7. Engineering Reflection
+## 07. Engineering Reflection
 
 ### Environmental, Economic, Safety, and Aesthetic Considerations
 
@@ -843,19 +1009,139 @@ Safety considerations would include resistance to unexpected overloads, fatigue 
 
 To fully design, cost, and manufacture the torque wrench, I would need a better understanding of manufacturing processes, machining tolerances, fatigue testing, nonlinear material behavior, and product certification.
 
-I would also need information regarding material availability, supplier pricing, manufacturing equipment, labor costs, and quality control procedures. Experimental testing would be necessary to validate the analytical and FEM predictions.
+I would also need information regarding material availability, supplier pricing, manufacturing equipment, labor costs, and quality control procedures.
+
+Experimental testing would be necessary to validate the analytical and FEM predictions.
 
 ### Acquiring Engineering Knowledge
 
 Beyond Google searches and AI queries, I would consult engineering handbooks, technical standards, published research, material databases, and manufacturer specifications.
 
-I would also seek guidance from experienced engineers, machinists, material suppliers, and testing specialists. Working directly with these individuals would help me better understand the practical limitations that may not be apparent through theoretical calculations alone.
+I would also seek guidance from experienced engineers, machinists, material suppliers, and testing specialists.
+
+Working directly with these individuals would help me better understand the practical limitations that may not be apparent through theoretical calculations alone.
 
 ### Lifelong Learning
 
-This project demonstrated that engineering design involves more than applying equations and obtaining numerical results. Although the analytical calculations provided a useful starting point, the FEM analysis revealed additional mechanical behavior that was not captured by the simplified model.
+This project demonstrated that engineering design involves more than applying equations and obtaining numerical results.
 
-As an engineer, I hope to continue developing my technical knowledge through hands-on projects, collaboration, professional development, and learning new engineering tools. Continuous learning is essential because engineering technologies, materials, manufacturing methods, and industry standards are constantly evolving.
+Although the analytical calculations provided a useful starting point, the FEM analysis revealed additional mechanical behavior that was not captured by the simplified model.
+
+As an engineer, I hope to continue developing my technical knowledge through hands-on projects, collaboration, professional development, and learning new engineering tools.
+
+Continuous learning is essential because engineering technologies, materials, manufacturing methods, and industry standards are constantly evolving.
+
+## 08. Engineering Files
+
+The original CAD models, dimensioned engineering drawing, and finite element simulation files used throughout this project are available below.
+
+<div class="tw-grid">
+
+<div class="tw-card">
+
+    <p class="tw-eyebrow">Autodesk Fusion</p>
+
+    <h3>CAD Models</h3>
+
+    <p>
+        Three-dimensional geometry of the baseline and improved torque wrench designs.
+    </p>
+
+    <a class="tw-file"
+       href="{{ tw }}MAE3270TorqueWrench.step"
+       download>
+
+        <div class="tw-file-name">
+            Improved Torque Wrench ↓
+        </div>
+
+        <div class="tw-file-type">
+            STEP file · 3D solid geometry
+        </div>
+
+    </a>
+
+    <a class="tw-file"
+       href="{{ tw }}MAE3270TorqueWrenchBaseline.step"
+       download>
+
+        <div class="tw-file-name">
+            Baseline Torque Wrench ↓
+        </div>
+
+        <div class="tw-file-type">
+            STEP file · 3D solid geometry
+        </div>
+
+    </a>
+
+</div>
+
+<div class="tw-card">
+
+    <p class="tw-eyebrow">ANSYS Mechanical</p>
+
+    <h3>Simulation Files</h3>
+
+    <p>
+        Finite element models used to evaluate the structural behavior of both designs.
+    </p>
+
+    <a class="tw-file"
+       href="{{ tw }}designANSYS.mechdat"
+       download>
+
+        <div class="tw-file-name">
+            Improved Design Simulation ↓
+        </div>
+
+        <div class="tw-file-type">
+            MECHDAT file · ANSYS Mechanical
+        </div>
+
+    </a>
+
+    <a class="tw-file"
+       href="{{ tw }}baselineANSYS.mechdat"
+       download>
+
+        <div class="tw-file-name">
+            Baseline Design Simulation ↓
+        </div>
+
+        <div class="tw-file-type">
+            MECHDAT file · ANSYS Mechanical
+        </div>
+
+    </a>
+
+</div>
+
+</div>
+
+<div class="tw-card">
+
+    <p class="tw-eyebrow">Technical Documentation</p>
+
+    <h3>Dimensioned Engineering Drawing</h3>
+
+    <p>
+        Engineering drawing documenting the geometry, orthographic views, and key dimensions of the improved torque wrench.
+    </p>
+
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrench%20Drawing.pdf"
+       target="_blank" rel="noopener">
+        View Drawing
+    </a>
+
+    <a class="tw-button"
+       href="{{ tw }}MAE3270TorqueWrench%20Drawing.pdf"
+       download>
+        Download PDF ↓
+    </a>
+
+</div>
 
 ## Key Takeaways
 
@@ -866,6 +1152,7 @@ I gained a better understanding of the relationship between geometry, stiffness,
 The project also strengthened my ability to interpret numerical results and balance mechanical performance with manufacturing, economic, and environmental considerations.
 
 <div class="tw-tags">
+
     <span>Mechanical Design</span>
     <span>Material Selection</span>
     <span>MATLAB</span>
@@ -876,6 +1163,7 @@ The project also strengthened my ability to interpret numerical results and bala
     <span>Fracture Mechanics</span>
     <span>Fatigue Analysis</span>
     <span>Engineering Documentation</span>
+
 </div>
 
 </div>
