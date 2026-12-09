@@ -150,11 +150,20 @@ Figure 2. Engineering drawing showing the key dimensions of the improved torque 
 </figcaption>
 </figure>
 
-<p>
-<a href="{{ tw }}MAE3270TorqueWrench%20Drawing.pdf" target="_blank">
-View full engineering drawing (PDF)
+<a href="https://cornell-mae-ug.github.io/sp26-portfolio-sw676/assets/images/materialsDesignProjectFiles/MAE3270TorqueWrench%20Drawing.pdf"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="display: inline-block;
+          background-color: #B31B1B;
+          color: white;
+          padding: 12px 22px;
+          border-radius: 6px;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 14px;
+          margin: 10px 0;">
+  View Full Engineering Drawing (PDF) &#8599;
 </a>
-</p>
 
 <h4 style="margin-top: 30px;">2. Material Selection and Properties</h4>
 
