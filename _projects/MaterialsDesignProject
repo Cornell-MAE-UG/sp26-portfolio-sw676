@@ -550,7 +550,7 @@ The calculated cost represents only the raw material contained in the estimated 
 
 
 <p>
-Beyond the factors considered in this project, I would consider manufacturing waste, energy consumption, material availability, labor costs, and production efficiency. From a safety perspective, I would consider unexpected overloading, long-term durability, and calibration accuracy. I would also investigate ways to reduce the stress concentrations observed in the FEM analysis by incorporating fillets, lofted transitions, and smoother changes in cross-sectional geometry, particularly near the connection between the handle and the square drive. These modifications could improve the structural integrity and fatigue life of the wrench. Additionally, I would consider ergonomics, grip comfort, surface finish, and overall appearance to make the wrench more appealing and practical for consumers.
+Beyond the factors considered in this project, I would consider manufacturing waste, energy consumption, labor costs, production efficienc, and unexpected overloading. I would also investigate ways to reduce the stress concentrations observed in the FEM analysis by incorporating fillets, lofted transitions, and smoother changes in cross-sectional geometry, particularly near the connection between the handle and the square drive. These modifications could improve the structural integrity of the wrench. Additionally, I would consider ergonomics, grip comfort, and overall appearance to make the wrench more appealing and practical for consumers.
 </p>
 
 <h4>2. Additional Knowledge and Skills</h4>
@@ -559,7 +559,7 @@ Beyond the factors considered in this project, I would consider manufacturing wa
 <em>What additional information, knowledge, and skills would you need to acquire to fully design, cost, and manufacture such a torque wrench?</em>
 </p>
 <p>
-I would need a better understanding of manufacturing processes, material processing, machining tolerances, and quality control. I would also need to investigate industry standards for torque wrenches, supplier pricing, and manufacturing costs to determine whether the design is economically feasible. Additionally, I would need to develop an experimental testing procedure to validate the accuracy, strength, and fatigue resistance of the design and determine whether the stress concentrations observed in the FEM analysis would be a concern in practice.
+I would need a better understanding of manufacturing processes and material processing. I would also need to investigate industry standards for torque wrenches, supplier pricing, and manufacturing costs to determine whether the design is economically feasible. Additionally, I would need to develop an experimental testing procedure to validate the accuracy, strength, and fatigue resistance of the design.
 </p>
 <h4>3. Acquiring Engineering Knowledge</h4>
 
@@ -568,7 +568,7 @@ I would need a better understanding of manufacturing processes, material process
 </p>
 
 <p>
-I would consult engineering textbooks, published research, industry standards, and technical documentation provided by material suppliers and manufacturers. I would also seek guidance from experienced engineers and machinists who have practical knowledge of product design and manufacturing. Hands-on experience through prototyping, experimental testing, and working directly with manufacturing equipment would help me develop skills and gain a better understanding of the practical challenges that may not be apparent through research alone.
+I would consult engineering textbooks, industry standards, and current products on the market. I would also seek guidance from experienced engineers who have practical knowledge of product design and manufacturing.
 </p>
 
 
@@ -579,7 +579,10 @@ I would consult engineering textbooks, published research, industry standards, a
 </p>
 
 <p>
-Lifelong learning is essential because engineers are constantly faced with new problems, technologies, materials, and design requirements. This project demonstrated that even when a design satisfies analytical requirements, further analysis can reveal issues that were not initially considered, such as localized stress concentrations. It also showed me that engineering design is an iterative process and that there is always room for improvement. Throughout my career, I hope to continue learning through hands-on projects, collaboration with experienced engineers, technical training, and staying informed about advancements in engineering. I also want to remain open to feedback and recognize the limitations of my own knowledge so that I can continue to grow and make better engineering decisions.
+Lifelong learning is essential because engineers are constantly faced with new problems, technologies, materials, and design requirements. This project demonstrated that even when a design satisfies analytical requirements, further analysis can reveal issues that were not initially considered, such as localized stress concentrations. It also showed me that engineering design is an iterative process and that there is always room for improvement. 
+</p>
+<p>
+Throughout my career, I hope to continue learning through hands-on projects, collaboration with experienced engineers, technical training, and staying informed about advancements in engineering. Also, it is important I remain open to feedback and recognize the limitations of my own knowledge so that I can continue to grow and make better engineering decisions.
 </p>
 
 
