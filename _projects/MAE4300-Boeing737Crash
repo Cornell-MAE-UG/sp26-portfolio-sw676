@@ -1,31 +1,31 @@
 ---
 layout: project
-title: "Engineering Responsibility and Ethical Decision-Making: The Boeing 737 MAX"
-description: An ethical analysis of engineering responsibility, corporate interests, and public safety using the Luegenbiehl framework.
-technologies: ["Engineering Ethics", "Risk Assessment", "Public Safety", "ASME Code of Ethics"]
+title: "Engineering Ethics: The Boeing 737 MAX"
+description: An ethical analysis of engineering responsibility, corporate interests, and public safety.
+technologies: ["Engineering Ethics", "Risk Assessment", "Public Safety"]
 image: /assets/images/Boeing737MaxCrash.png
 ---
-
 <div style="font-family: inherit; line-height: 1.8; font-size: 16px;">
 
-  <p style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #B31B1B; margin-bottom: 12px;">
-    CORNELL UNIVERSITY &nbsp; | &nbsp; MAE 4300 &nbsp; | &nbsp; FALL 2026
+<div style="margin: 20px 0 30px 0;">
+
+  <p style="font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 8px;">
+    CORNELL UNIVERSITY
   </p>
 
-  <p style="font-size: 18px; font-weight: 600; margin-bottom: 4px;">
-    Engineering and Society
+  <p style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">
+    MAE 4300 — Engineering and Society
   </p>
 
-  <p style="font-size: 14px; color: #777; margin-bottom: 25px;">
-    Sabrina Wang
+  <p style="font-size: 14px; color: #777; margin-bottom: 0;">
+    Sabrina Wang &nbsp; | &nbsp; Fall 2026
   </p>
 
-  <img src="{{ '/assets/images/Boeing737MaxCrash.png' | relative_url }}"
-       alt="Boeing 737 MAX"
-       style="width: 100%; border-radius: 6px; margin-bottom: 25px;">
+</div>
 
-  <hr style="margin: 25px 0;">
+<div style="clear: both;"></div>
 
+<hr style="border: 0; border-top: 1px solid #ccc; margin: 25px 0 30px;">
   <h2 style="margin-top: 30px; margin-bottom: 16px;">Background</h2>
 
   <p style="margin-bottom: 18px;">
@@ -125,10 +125,20 @@ image: /assets/images/Boeing737MaxCrash.png
 
   <hr style="margin: 30px 0;">
 
-  <div style="margin: 30px 0;">
-    <a href="{{ '/projects/' | relative_url }}" class="btn btn-outline-primary">
-      &larr; Back to Projects
-    </a>
-  </div>
+<div style="margin: 35px 0; text-align: center;">
+  <a href="{{ '/projects/' | relative_url }}"
+     style="display: inline-block;
+            background-color: #393C50;
+            color: #ffffff !important;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;">
+    &larr; Back to Projects
+  </a>
+</div>
+
+</div>
 
 </div>
