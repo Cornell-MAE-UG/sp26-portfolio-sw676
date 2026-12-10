@@ -1,0 +1,80 @@
+---
+layout: project
+title: "Engineering Responsibility and Ethical Decision-Making: The Boeing 737 MAX"
+description: An ethical analysis of engineering responsibility, corporate interests, and public safety using the Luegenbiehl framework.
+technologies: ["Engineering Ethics", "Risk Assessment", "Public Safety", "ASME Code of Ethics"]
+image: /assets/images/boeing-737-max-cover.png
+---
+
+<div style="font-size: 12px; letter-spacing: 2px; font-weight: 600; color: #B31B1B; margin-bottom: 12px;">
+CORNELL UNIVERSITY &nbsp; | &nbsp; MAE 4300 &nbsp; | &nbsp; FALL 2026
+</div>
+
+<p style="font-size: 17px; margin-bottom: 5px;">
+<strong>Engineering and Society</strong>
+</p>
+
+<p style="font-size: 14px; color: #777; margin-bottom: 25px;">
+Sabrina Wang
+</p>
+
+---
+
+## Background
+
+Engineers have a responsibility to develop products that meet technical requirements while protecting the safety, health, and welfare of the public. However, engineering decisions are often influenced by factors beyond technical performance, including economic pressures, competition, regulatory requirements, and corporate interests. The Boeing 737 MAX case demonstrates how conflicts between these factors can contribute to significant engineering and ethical failures.
+
+To remain competitive with Airbus, Boeing modified its existing 737 aircraft design to accommodate larger, more fuel-efficient engines. Changes in the aircraft's aerodynamic characteristics led to the introduction of the Maneuvering Characteristics Augmentation System (MCAS). However, MCAS relied on input from a single angle-of-attack sensor at a time, allowing erroneous sensor readings to trigger repeated nose-down stabilizer adjustments. The lack of sensor redundancy, combined with limited pilot knowledge of the system, made unintended MCAS activation particularly difficult to recognize and respond to. These technical limitations, along with shortcomings in safety assessment and communication, contributed to the Lion Air Flight 610 and Ethiopian Airlines Flight 302 crashes [1]. Using the Luegenbiehl framework, this essay examines the ethical responsibilities of engineers to communicate safety concerns, resist corporate pressure, and ensure adequate testing before an aircraft enters commercial service.
+
+## Ethical Issues and Supporting Evidence
+
+One of the most significant ethical issues was the withholding of safety-critical information in favor of corporate interests. To minimize pilot retraining costs, Boeing sought to avoid additional simulator training for pilots transitioning to the 737 MAX. In March 2016, Boeing's Chief Technical Pilot, Mark Forkner, emailed the FAA requesting the removal of MCAS references from pilot manuals and training materials. The FAA approved this request without knowledge of recently approved modifications that expanded the system's operating range.
+
+Furthermore, internal Boeing emails from 2012 documented a simulator test in which a test pilot took more than 10 seconds to respond to unintended MCAS activation, resulting in a condition described as catastrophic. Despite these findings, Boeing continued to rely on assumptions that pilots could respond within four seconds and did not disclose the concerning test results to the FAA [1]. Subsequent investigations also found that Boeing's safety assessments did not adequately consider how multiple simultaneous warnings could affect pilot responses [2]. These findings raise ethical questions regarding the prioritization of financial interests over public safety, the responsibility to disclose safety-critical information, and the obligation to investigate evidence that contradicts existing engineering assumptions.
+
+## Stakeholders, Interests, and Expectations
+
+The primary stakeholders in the Boeing 737 MAX case include passengers, families of crash victims, the FAA, airline companies, pilots, Boeing engineers, management, and C-suite executives. Each stakeholder has different interests, responsibilities, and levels of decision-making authority. Management and C-suite executives oversee corporate performance and profitability, engineers are responsible for technical design and safety, and the FAA is responsible for regulatory oversight. Airlines and pilots rely on accurate technical information and adequate training, while passengers depend on the safety and reliability of the aircraft.
+
+Competitive pressure, financial incentives, and certification deadlines contributed to shortcomings in safety assessment and communication [1]. These competing interests can also influence how stakeholders interpret terms such as safety, accountability, documentation, testing, and efficiency. For example, Boeing management may define safety as meeting established technical and regulatory requirements, while passengers and victims' families may associate safety with the prevention of avoidable harm. Similarly, Boeing may view accountability as acknowledging failures and implementing corrective actions, while victims' families may expect truthful explanations, meaningful consequences, and compensation. Although these interpretations represent potential stakeholder perspectives rather than confirmed individual beliefs, they demonstrate why meeting regulatory requirements alone does not necessarily mean that an organization has fulfilled its ethical responsibilities.
+
+## Ethical Analysis
+
+The ASME Code of Ethics provides guidance for resolving conflicts between professional responsibilities and corporate interests. Canon 1 prioritizes the safety, health, and welfare of the public, while Canon 7 emphasizes objective and truthful public communication [3]. Boeing therefore had an ethical responsibility to disclose changes to MCAS, its limitations, and associated safety concerns to regulators, airlines, and pilots, regardless of the potential financial consequences or certification delays. Even when inaccurate information is initially communicated unintentionally, engineers have a responsibility to correct it when new information becomes available.
+
+Canon 4 emphasizes loyalty to employers while avoiding conflicts of interest. However, when corporate interests conflict with public safety, Canon 1 must take precedence. Although reducing costs and meeting deadlines are legitimate business objectives, engineers have a professional responsibility to report unresolved safety concerns and challenge decisions that could endanger the public. Organizations should also provide engineers with the authority to escalate these concerns without fear of professional repercussions.
+
+Furthermore, Canon 2 emphasizes professional competence, reinforcing the importance of involving qualified individuals in technical evaluations and safety assessments. Boeing should have investigated simulation results that contradicted existing assumptions about pilot responses, conducted additional testing under realistic failure conditions, and required appropriate pilot training. Additional costs and potential delays do not justify exposing passengers and pilots to avoidable risks.
+
+## Practical Constraints and Prevention
+
+Although these ethical responsibilities may appear straightforward in hindsight, engineers operate under practical constraints that can limit their ability to act. Concerns about job security and organizational hierarchy may discourage individuals from challenging management decisions, while competitive deadlines may limit opportunities for further investigation. Incomplete access to technical information may also prevent engineers from recognizing broader safety concerns. Additionally, delegated certification responsibilities can create uncertainty regarding who is responsible for identifying and addressing potential risks. While these constraints may explain why individual engineers did not pursue the ideal ethical response, they do not eliminate the organization's responsibility to protect public safety.
+
+Preventing similar failures requires changes at the individual, organizational, and systemic levels [4]. Individual engineers should receive ethical training and develop practices for documenting and escalating safety concerns. Organizations should establish independent safety review teams with the authority to halt development or certification, improve communication across departments, and protect employees who report safety issues. At the systemic level, stronger independent regulatory oversight and consistent industry-wide testing and training requirements could reduce conflicts between commercial interests and public safety. Ultimately, engineers should not have to jeopardize their careers to fulfill their professional responsibilities.
+
+## Conclusion
+
+The Boeing 737 MAX case demonstrates that ethical failures do not necessarily arise from deliberate misconduct. Seemingly insignificant oversights, insufficient investigation, and failures to communicate can accumulate into serious consequences. Boeing should have disclosed updated safety information, empowered engineers to address unresolved safety concerns, and required additional testing and appropriate pilot training before the aircraft entered commercial service.
+
+As a future engineer, one of my main takeaways from this case is the importance of questioning assumptions, investigating unexpected results, and considering the broader societal consequences of engineering decisions. Engineers must recognize that their responsibilities extend beyond satisfying technical specifications and regulatory requirements. Technical performance and economic efficiency are important, but neither should be achieved at the expense of public safety.
+
+---
+
+## References
+
+[1] U.S. House Committee on Transportation and Infrastructure. (2020). *The Design, Development & Certification of the Boeing 737 MAX: Final Committee Report.* [View Report](https://www.govinfo.gov/content/pkg/GOVPUB-Y4_T68_2-PURL-gpo144993/pdf/GOVPUB-Y4_T68_2-PURL-gpo144993.pdf).
+
+[2] National Transportation Safety Board. (2019). *Assumptions Used in the Safety Assessment Process and the Effects of Multiple Alerts and Indications on Pilot Performance.* Safety Recommendation Report, ASR-19-01.
+
+[3] American Society of Mechanical Engineers. (2021). *Code of Ethics of Engineers.* Society Policy P-15.7. [View Code of Ethics](https://www.asme.org/getmedia/3e165b2b-f7e7-4106-a772-5f0586d2268e/p-15-7-ethics.pdf).
+
+[4] Cornell University, MAE 4300 – Engineering and Society. (2026). *Sample Responses for Luegenbiehl Framework Steps 9 and 10.* Course materials.
+
+---
+
+<div style="margin-top: 30px; margin-bottom: 30px;">
+  <a href="{{ '/projects/' | relative_url }}"
+     class="btn btn-outline-primary">
+    &larr; Back to Projects
+  </a>
+</div>
