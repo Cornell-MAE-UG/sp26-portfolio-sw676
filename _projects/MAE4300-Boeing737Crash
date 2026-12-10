@@ -19,7 +19,16 @@ Sabrina Wang
 </p>
 
 ---
-
+<figure style="margin: 25px 0;">
+  <img
+    src="{{ '/assets/images/Boeing737MaxCrash.png' | relative_url }}"
+    alt="Boeing 737 MAX accident"
+    style="width: 100%; border-radius: 8px;"
+  >
+  <figcaption style="text-align: center; font-size: 13px; color: #777; margin-top: 8px;">
+    Boeing 737 MAX
+  </figcaption>
+</figure>
 ## Background
 
 Engineers have a responsibility to develop products that meet technical requirements while protecting the safety, health, and welfare of the public. However, engineering decisions are often influenced by factors beyond technical performance, including economic pressures, competition, regulatory requirements, and corporate interests. The Boeing 737 MAX case demonstrates how conflicts between these factors can contribute to significant engineering and ethical failures.
