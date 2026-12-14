@@ -1,10 +1,9 @@
-
 ---
 layout: project
 title: Wind Turbine Blade Design
-description: Design, aerodynamic modeling, structural analysis, and experimental validation of a small-scale wind turbine through iterative blade optimization and wind tunnel testing.
-technologies: [CAD, Aerodynamics, Structural Analysis, 3D Printing, LabVIEW, Experimental Testing]
-image: /assets/images/wind-turbine/blade-cad.png
+description: Design, aerodynamic modeling, structural analysis, and experimental evaluation of a small-scale wind turbine through iterative blade optimization and wind tunnel testing.
+technologies: [CAD, Aerodynamics, Structural Analysis, 3D Printing, LabVIEW, Wind Tunnel Testing]
+image: /assets/images/WindTurbineFinalDesign/cover.png
 ---
 
 # Wind Turbine Blade Design
@@ -33,11 +32,11 @@ Our team was tasked with designing, manufacturing, and experimentally evaluating
 
 ## Design Process
 
-We selected the operating conditions using a Weibull wind velocity distribution and evaluated airfoil performance at low Reynolds numbers. Each blade was divided into 15 radial sections to calculate local flow velocities, aerodynamic forces, and torque contributions. We iterated on the chord distribution and blade twist to achieve a predicted shaft power of approximately 2 W. The final geometry featured a 6 in span, a chord taper from 2 in to 0.5 in, and a root-to-tip twist of 37.7°. A simplified cantilever beam analysis predicted a maximum bending stress of 5.2 MPa and a factor of safety of 10.5.
+We selected the operating conditions using a Weibull wind velocity distribution and evaluated airfoil performance at low Reynolds numbers. Each blade was divided into 15 radial sections to calculate local flow velocities, aerodynamic forces, and torque contributions. We calculated the required blade twist and iterated on the chord distribution to achieve a predicted shaft power of approximately 2 W. The final geometry featured a 6 in span, a chord taper from 2 in to 0.5 in, and a root-to-tip twist of 37.7°. A simplified cantilever beam analysis predicted a maximum bending stress of 5.2 MPa and a factor of safety of 10.5.
 
 <figure style="text-align: center; margin: 25px 0;">
-  <img src="{{ site.baseurl }}/assets/images/wind-turbine/blade-cad.png"
-       alt="CAD model of the final twisted and tapered wind turbine blade"
+  <img src="{{ site.baseurl }}/assets/images/WindTurbineFinalDesign/blade-cad.png"
+       alt="CAD model of the final wind turbine blade"
        style="width: 90%; border-radius: 6px;">
   <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
     Figure 1. Final blade geometry showing the chord taper and spanwise twist.
@@ -46,21 +45,21 @@ We selected the operating conditions using a Weibull wind velocity distribution 
 
 ## Experimental Testing and Results
 
-The manufactured blades were tested in Cornell's Big Blue wind tunnel using a magnetic particle brake, pitot-static tube, and LabVIEW data acquisition system. By varying the applied brake torque, we measured rotor speed and shaft torque to evaluate mechanical power, power coefficient, and tip-speed ratio. The turbine generated 1.16 W at 1200 rpm, achieving 58% of the design target, with a maximum measured power of 1.18 W at 1374 rpm. Although the blades satisfied the dimensional requirements and survived testing without damage, the aerodynamic performance fell below predictions. Our analysis identified limitations in the available low-Reynolds-number airfoil data and simplified aerodynamic assumptions, motivating future improvements through more representative airfoil data and blade element momentum modeling with tip and hub loss corrections.
+The manufactured blades were tested in Cornell's Big Blue wind tunnel using a magnetic particle brake, pitot-static tube, and LabVIEW data acquisition system. By varying the applied brake torque, we measured rotor speed and shaft torque to evaluate mechanical power, power coefficient, and tip-speed ratio. The turbine generated 1.16 W at 1200 rpm, achieving 58% of the design target, with a maximum measured power of 1.18 W at 1374 rpm. Although the blades satisfied the dimensional requirements and survived testing without damage, aerodynamic performance fell below predictions. Our analysis identified limitations in the available low-Reynolds-number airfoil data and simplified aerodynamic assumptions, motivating future improvements through more representative airfoil data and blade element momentum modeling with tip and hub loss corrections.
 
 <figure style="text-align: center; margin: 25px 0;">
-  <img src="{{ site.baseurl }}/assets/images/wind-turbine/testing.png"
-       alt="Manufactured wind turbine mounted in the experimental test section"
-       style="width: 75%; border-radius: 6px;">
+  <img src="{{ site.baseurl }}/assets/images/WindTurbineFinalDesign/testing.png"
+       alt="Manufactured wind turbine mounted in the wind tunnel"
+       style="width: 65%; border-radius: 6px;">
   <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
-    Figure 2. Manufactured turbine blades and experimental wind tunnel setup.
+    Figure 2. Manufactured turbine blades mounted in the experimental wind tunnel setup.
   </figcaption>
 </figure>
 
 <figure style="text-align: center; margin: 25px 0;">
-  <img src="{{ site.baseurl }}/assets/images/wind-turbine/power-curve.png"
+  <img src="{{ site.baseurl }}/assets/images/WindTurbineFinalDesign/power-curve.png"
        alt="Experimental shaft power versus rotor speed"
-       style="width: 90%; border-radius: 6px;">
+       style="width: 85%; border-radius: 6px;">
   <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
     Figure 3. Measured shaft power versus rotor speed at a wind velocity of approximately 5 m/s.
   </figcaption>
@@ -68,23 +67,37 @@ The manufactured blades were tested in Cornell's Big Blue wind tunnel using a ma
 
 ## My Contribution
 
-<!-- Add your individual technical contributions here. -->
+<!-- Insert individual contribution paragraph here. -->
 
 <hr style="border: 0; border-top: 1px solid #ccc; margin: 30px 0;">
 
+## Project Documentation
+
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0;">
 
-  <a href="{{ site.baseurl }}/assets/images/wind-turbine/MAE4272FinalReport.pdf"
+  <a href="{{ site.baseurl }}/assets/images/WindTurbineFinalDesign/MAE%204272%20Final%20Report.pdf"
      target="_blank"
      rel="noopener noreferrer"
-     style="display: inline-block; padding: 12px 24px; background-color: #B31B1B; color: white; border-radius: 6px; text-decoration: none; font-weight: 600;">
+     style="display: inline-block;
+            padding: 12px 24px;
+            background-color: #B31B1B;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;">
     View Full Design Report (PDF) ↗
   </a>
 
-  <a href="{{ site.baseurl }}/assets/images/wind-turbine/MAE4272DesignPresentation.pdf"
+  <a href="{{ site.baseurl }}/assets/images/WindTurbineFinalDesign/MAE%204272%20Design%20Presentation.pdf"
      target="_blank"
      rel="noopener noreferrer"
-     style="display: inline-block; padding: 12px 24px; border: 1px solid #B31B1B; color: #B31B1B; border-radius: 6px; text-decoration: none; font-weight: 600;">
+     style="display: inline-block;
+            padding: 12px 24px;
+            border: 1px solid #B31B1B;
+            color: #B31B1B;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;">
     View Design Presentation (PDF) ↗
   </a>
 
