@@ -1,104 +1,90 @@
 ---
 layout: project
 title: Wind Turbine Blade Design
-description: Design, aerodynamic modeling, structural analysis, manufacturing, and experimental evaluation of a small-scale wind turbine optimized for mechanical power generation.
-technologies: [CAD, Aerodynamics, Structural Analysis, 3D Printing, Wind Tunnel Testing, LabVIEW]
-image: /assets/images/wind-turbine-cover.png
+description: Aerodynamic design, structural analysis, manufacturing, and experimental testing of a small-scale wind turbine.
+technologies: [CAD, Aerodynamic Modeling, Structural Analysis, 3D Printing, LabVIEW, Wind Tunnel Testing]
+image: /assets/images/wind-turbine/cover.png
 ---
 
 # Wind Turbine Blade Design
 
-<div style="margin: 20px 0 30px 0;">
-
-  <p style="font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 8px;">
-    CORNELL UNIVERSITY
-  </p>
-
-  <p style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">
-    MAE 4272 — Fluids and Heat Transfer Laboratory
-  </p>
-
-  <p style="font-size: 14px; color: #777; margin-bottom: 0;">
-    Sabrina Wang, Greg Svensson, Abby Miller &nbsp; | &nbsp; Fall 2026
-  </p>
-
-</div>
-
-<hr style="border: 0; border-top: 1px solid #ccc; margin: 25px 0 30px;">
+**MAE 4272 — Fluids and Heat Transfer Laboratory**  
+Cornell University | Fall 2026  
+Team Members: Sabrina Wang, Greg Svensson, Abby Miller
 
 ## Project Overview
 
-The objective of this project was to design and experimentally evaluate a small-scale wind turbine capable of generating 2 W of mechanical power at a wind velocity of 5 m/s and a constant rotational speed of 1200 rpm. The design was developed under dimensional, structural, and operational constraints while accounting for the expected wind velocity distribution.
+Our team was tasked with designing, manufacturing, and
+experimentally evaluating a small-scale wind turbine capable
+of generating 2 W of mechanical power at a wind velocity of
+5 m/s and a rotational speed of 1200 rpm. Our final design
+consisted of three twisted and tapered SG6043 airfoil blades
+manufactured from Accura 25, each with a 6 in span, a chord
+taper from 2 in to 0.5 in, and a root-to-tip twist of 37.7°.
 
-The final design consisted of three twisted and tapered SG6043 airfoil blades manufactured from Accura 25. Each blade had a span of 6 in, a linear chord taper from 2 in at the root to 0.5 in at the tip, and a calculated root-to-tip twist of 37.7° to maintain a nominal angle of attack of 5°.
+## Design Process
 
-## Design Objectives
+We selected the SG6043 airfoil for its aerodynamic performance
+at low Reynolds numbers and developed a blade model to
+calculate local flow velocities, lift, drag, torque, and
+predicted shaft power. We iterated on the blade chord
+distribution and calculated the required twist to maintain
+a nominal angle of attack of 5° along the blade span.
+Structural analysis was performed using a simplified
+cantilever beam model, resulting in a calculated factor
+of safety of 10.5.
 
-| Parameter | Target |
-| --- | --- |
-| Mechanical power | 2 W |
-| Wind velocity | 5 m/s |
-| Rotational speed | 1200 rpm |
-| Total rotor torque | 15.9 N·mm |
-| Power coefficient | 0.26 |
-| Tip-speed ratio | 4.47 |
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ site.baseurl }}/assets/images/wind-turbine/blade-cad.png"
+       alt="Final twisted and tapered wind turbine blade CAD model"
+       style="width: 85%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666;">
+    Figure 1. Final CAD model showing the blade taper and twist.
+  </figcaption>
+</figure>
 
-## Design Constraints
+## Experimental Testing and Results
 
-| Constraint | Requirement |
-| --- | --- |
-| Blade span | ≤ 6 in |
-| Hub compatibility | Standard hub adapter |
-| Maximum axial distance | < 2 in |
-| Fixed operating speed | ≤ 2000 rpm |
-| Brake torque | < 0.035 N·m |
-| Maximum bending stress | < 55 MPa |
+The manufactured blades were tested in a wind tunnel using
+a magnetic particle brake and LabVIEW data acquisition.
+We analyzed rotor speed, shaft torque, mechanical power,
+and power coefficient under varying brake loads. The turbine
+generated 1.16 W at 1200 rpm, achieving 58% of the target,
+with a maximum measured power of 1.18 W at 1374 rpm.
+Although the blades satisfied the dimensional and structural
+requirements, the results highlighted the limitations of
+simplified aerodynamic modeling and the importance of
+representative low-Reynolds-number airfoil data and blade-tip
+losses.
 
-## Final Blade Design
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ site.baseurl }}/assets/images/wind-turbine/testing.png"
+       alt="Wind turbine experimental setup"
+       style="width: 80%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666;">
+    Figure 2. Experimental wind tunnel testing setup.
+  </figcaption>
+</figure>
 
-The blade geometry was developed through aerodynamic calculations and iterative optimization of the chord distribution, blade twist, and operating conditions.
+<figure style="text-align: center; margin: 25px 0;">
+  <img src="{{ site.baseurl }}/assets/images/wind-turbine/power-curve.png"
+       alt="Measured shaft power versus rotor speed"
+       style="width: 85%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666;">
+    Figure 3. Experimental shaft power versus rotor speed
+    at a wind velocity of approximately 5 m/s.
+  </figcaption>
+</figure>
 
-- **Airfoil:** SG6043
-- **Material:** Accura 25
-- **Number of blades:** 3
-- **Blade span:** 6 in
-- **Root chord:** 2 in
-- **Tip chord:** 0.5 in
-- **Root-to-tip twist:** 37.7°
-- **Nominal angle of attack:** 5°
-- **Calculated factor of safety:** 10.5
+## My Contribution
 
-## Experimental Testing
+[Describe your specific responsibilities and technical
+contributions to the project here.]
 
-The three manufactured blades were mounted on a standard hub in the Big Blue wind tunnel. A magnetic particle brake was used to apply shaft torque, while LabVIEW recorded rotor speed, brake torque, and wind velocity.
-
-Experimental measurements were used to evaluate shaft power, torque, and power coefficient across different operating conditions.
-
-## Results and Performance
-
-| Performance Metric | Target | Measured | Achieved |
-| --- | --- | --- | --- |
-| Shaft power at 1200 rpm | 2.0 W | 1.16 W | 58% |
-| Shaft torque at 1200 rpm | 15.9 N·mm | 9.0 N·mm | 57% |
-| Power coefficient | 0.26 | 0.146 | 56% |
-| Peak power | 2.0 W | 1.18 W | 59% |
-
-The turbine generated 1.16 W at the design operating point, achieving 58% of the target power. The maximum measured power was 1.18 W at 1374 rpm, indicating that adjusting the rotational speed alone was insufficient to achieve the design objective.
-
-Although the blades satisfied the dimensional requirements and operated without structural failure, the aerodynamic performance fell below theoretical predictions.
-
-## Conclusion and Future Improvements
-
-The discrepancy between theoretical and experimental performance was likely attributed to limitations in the available low-Reynolds-number airfoil data, simplified aerodynamic assumptions, and the omission of blade-tip losses.
-
-Future design iterations should incorporate airfoil data at more representative Reynolds numbers, refine the aerodynamic model using blade element momentum theory, account for tip and hub losses, and optimize the blade geometry to improve power production.
-
-## Final Design Report
-
-The complete design report includes detailed aerodynamic calculations, structural analysis, design rationale, experimental procedures, performance curves, and recommendations for future improvements.
+<hr style="border: 0; border-top: 1px solid #ccc; margin: 30px 0;">
 
 <div style="margin: 25px 0;">
-  <a href="{{ site.baseurl }}/assets/images/MAE4272FinalReport.pdf"
+  <a href="{{ site.baseurl }}/assets/images/wind-turbine/MAE4272FinalReport.pdf"
      target="_blank"
      rel="noopener noreferrer"
      style="display: inline-block;
