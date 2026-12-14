@@ -1,10 +1,101 @@
-<h2>Final Design Report</h2>
+---
+layout: project
+title: Wind Turbine Blade Design
+description: Design, aerodynamic modeling, structural analysis, manufacturing, and experimental evaluation of a small-scale wind turbine optimized for mechanical power generation.
+technologies: [CAD, Aerodynamics, Structural Analysis, 3D Printing, Wind Tunnel Testing, LabVIEW]
+image: /assets/images/wind-turbine-cover.png
+---
 
-<p>
-The full engineering report documents the aerodynamic design,
-structural analysis, experimental testing, performance evaluation,
-and recommendations for future design iterations.
-</p>
+# Wind Turbine Blade Design
+
+<div style="margin: 20px 0 30px 0;">
+
+  <p style="font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 8px;">
+    CORNELL UNIVERSITY
+  </p>
+
+  <p style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">
+    MAE 4272 — Fluids and Heat Transfer Laboratory
+  </p>
+
+  <p style="font-size: 14px; color: #777; margin-bottom: 0;">
+    Sabrina Wang, Greg Svensson, Abby Miller &nbsp; | &nbsp; Fall 2026
+  </p>
+
+</div>
+
+<hr style="border: 0; border-top: 1px solid #ccc; margin: 25px 0 30px;">
+
+## Project Overview
+
+The objective of this project was to design and experimentally evaluate a small-scale wind turbine capable of generating 2 W of mechanical power at a wind velocity of 5 m/s and a constant rotational speed of 1200 rpm. The design was developed under dimensional, structural, and operational constraints while accounting for the expected wind velocity distribution.
+
+The final design consisted of three twisted and tapered SG6043 airfoil blades manufactured from Accura 25. Each blade had a span of 6 in, a linear chord taper from 2 in at the root to 0.5 in at the tip, and a calculated root-to-tip twist of 37.7° to maintain a nominal angle of attack of 5°.
+
+## Design Objectives
+
+| Parameter | Target |
+| --- | --- |
+| Mechanical power | 2 W |
+| Wind velocity | 5 m/s |
+| Rotational speed | 1200 rpm |
+| Total rotor torque | 15.9 N·mm |
+| Power coefficient | 0.26 |
+| Tip-speed ratio | 4.47 |
+
+## Design Constraints
+
+| Constraint | Requirement |
+| --- | --- |
+| Blade span | ≤ 6 in |
+| Hub compatibility | Standard hub adapter |
+| Maximum axial distance | < 2 in |
+| Fixed operating speed | ≤ 2000 rpm |
+| Brake torque | < 0.035 N·m |
+| Maximum bending stress | < 55 MPa |
+
+## Final Blade Design
+
+The blade geometry was developed through aerodynamic calculations and iterative optimization of the chord distribution, blade twist, and operating conditions.
+
+- **Airfoil:** SG6043
+- **Material:** Accura 25
+- **Number of blades:** 3
+- **Blade span:** 6 in
+- **Root chord:** 2 in
+- **Tip chord:** 0.5 in
+- **Root-to-tip twist:** 37.7°
+- **Nominal angle of attack:** 5°
+- **Calculated factor of safety:** 10.5
+
+## Experimental Testing
+
+The three manufactured blades were mounted on a standard hub in the Big Blue wind tunnel. A magnetic particle brake was used to apply shaft torque, while LabVIEW recorded rotor speed, brake torque, and wind velocity.
+
+Experimental measurements were used to evaluate shaft power, torque, and power coefficient across different operating conditions.
+
+## Results and Performance
+
+| Performance Metric | Target | Measured | Achieved |
+| --- | --- | --- | --- |
+| Shaft power at 1200 rpm | 2.0 W | 1.16 W | 58% |
+| Shaft torque at 1200 rpm | 15.9 N·mm | 9.0 N·mm | 57% |
+| Power coefficient | 0.26 | 0.146 | 56% |
+| Peak power | 2.0 W | 1.18 W | 59% |
+
+The turbine generated 1.16 W at the design operating point, achieving 58% of the target power. The maximum measured power was 1.18 W at 1374 rpm, indicating that adjusting the rotational speed alone was insufficient to achieve the design objective.
+
+Although the blades satisfied the dimensional requirements and operated without structural failure, the aerodynamic performance fell below theoretical predictions.
+
+## Conclusion and Future Improvements
+
+The discrepancy between theoretical and experimental performance was likely attributed to limitations in the available low-Reynolds-number airfoil data, simplified aerodynamic assumptions, and the omission of blade-tip losses.
+
+Future design iterations should incorporate airfoil data at more representative Reynolds numbers, refine the aerodynamic model using blade element momentum theory, account for tip and hub losses, and optimize the blade geometry to improve power production.
+
+## Final Design Report
+
+The complete design report includes detailed aerodynamic calculations, structural analysis, design rationale, experimental procedures, performance curves, and recommendations for future improvements.
 
 <div style="margin: 25px 0;">
   <a href="{{ site.baseurl }}/assets/images/MAE4272FinalReport.pdf"
