@@ -1,1 +1,22 @@
+<h2>Final Design Report</h2>
 
+<p>
+The full engineering report documents the aerodynamic design,
+structural analysis, experimental testing, performance evaluation,
+and recommendations for future design iterations.
+</p>
+
+<div style="margin: 25px 0;">
+  <a href="{{ site.baseurl }}/assets/images/MAE4272FinalReport.pdf"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display: inline-block;
+            padding: 12px 24px;
+            background-color: #B31B1B;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;">
+    View Full Design Report (PDF) ↗
+  </a>
+</div>
