@@ -90,7 +90,7 @@ image: /assets/images/WindTurbineFinalDesign/cover.png
   </h2>
   
   <p>
-    My contributions focused on aerodynamic design, computational fluid dynamics (CFD), and performance evaluation. I researched wind turbine blade designs, evaluated airfoil characteristics at low Reynolds numbers, and developed spreadsheet-based calculations to determine torque, power, blade twist, and chord distribution. I conducted CFD simulations in ANSYS, including mesh generation, boundary condition setup, and analysis of simulated torque and power. I also contributed to evaluating design constraints, comparing theoretical and experimental results, investigating the performance shortfall, and proposing future design improvements. Additionally, I helped prepare and deliver the final presentation, created technical graphics, and authored and reviewed sections of the final design report.
+   My contributions primarily focused on aerodynamic design and performance evaluation. I combined airfoil research with analytical modeling to help determine the blade geometry while balancing aerodynamic efficiency and design constraints. During the preliminary design stages, I used ANSYS Fluent to investigate turbine performance under varying operating conditions, evaluating the relationship between rotational speed, torque, and power output. I also contributed to comparing theoretical predictions with experimental results, identifying limitations in our design approach, and proposing improvements for future iterations. Finally, I helped communicate our design rationale, experimental methodology, and key findings through the final technical report and presentation.
   </p>
 
 
