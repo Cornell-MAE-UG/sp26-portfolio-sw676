@@ -1,4 +1,3 @@
-
 ---
 layout: project
 title: Wind Turbine Blade Design
