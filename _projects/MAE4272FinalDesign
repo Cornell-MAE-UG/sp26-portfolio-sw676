@@ -1,99 +1,91 @@
+
 ---
 layout: project
 title: Wind Turbine Blade Design
-description: Aerodynamic design, structural analysis, manufacturing, and experimental testing of a small-scale wind turbine.
-technologies: [CAD, Aerodynamic Modeling, Structural Analysis, 3D Printing, LabVIEW, Wind Tunnel Testing]
-image: /assets/images/wind-turbine/cover.png
+description: Design, aerodynamic modeling, structural analysis, and experimental validation of a small-scale wind turbine through iterative blade optimization and wind tunnel testing.
+technologies: [CAD, Aerodynamics, Structural Analysis, 3D Printing, LabVIEW, Experimental Testing]
+image: /assets/images/wind-turbine/blade-cad.png
 ---
 
 # Wind Turbine Blade Design
 
-**MAE 4272 — Fluids and Heat Transfer Laboratory**  
-Cornell University | Fall 2026  
-Team Members: Sabrina Wang, Greg Svensson, Abby Miller
+<div style="margin: 20px 0 30px 0;">
+
+  <p style="font-size: 11px; letter-spacing: 1.5px; font-weight: 600; color: #B31B1B; margin-bottom: 8px;">
+    CORNELL UNIVERSITY
+  </p>
+
+  <p style="font-size: 17px; font-weight: 600; margin-bottom: 6px;">
+    MAE 4272 — Fluids and Heat Transfer Laboratory
+  </p>
+
+  <p style="font-size: 14px; color: #777; margin-bottom: 0;">
+    Sabrina Wang, Greg Svensson, Abby Miller &nbsp; | &nbsp; Fall 2026
+  </p>
+
+</div>
+
+<hr style="border: 0; border-top: 1px solid #ccc; margin: 25px 0 30px;">
 
 ## Project Overview
 
-Our team was tasked with designing, manufacturing, and
-experimentally evaluating a small-scale wind turbine capable
-of generating 2 W of mechanical power at a wind velocity of
-5 m/s and a rotational speed of 1200 rpm. Our final design
-consisted of three twisted and tapered SG6043 airfoil blades
-manufactured from Accura 25, each with a 6 in span, a chord
-taper from 2 in to 0.5 in, and a root-to-tip twist of 37.7°.
+Our team was tasked with designing, manufacturing, and experimentally evaluating a small-scale wind turbine capable of generating 2 W of mechanical power at a wind velocity of 5 m/s and a rotational speed of 1200 rpm. The objective was to maximize aerodynamic performance while satisfying dimensional, structural, and operational constraints. Our final design consisted of three twisted and tapered SG6043 airfoil blades manufactured from Accura 25.
 
 ## Design Process
 
-We selected the SG6043 airfoil for its aerodynamic performance
-at low Reynolds numbers and developed a blade model to
-calculate local flow velocities, lift, drag, torque, and
-predicted shaft power. We iterated on the blade chord
-distribution and calculated the required twist to maintain
-a nominal angle of attack of 5° along the blade span.
-Structural analysis was performed using a simplified
-cantilever beam model, resulting in a calculated factor
-of safety of 10.5.
+We selected the operating conditions using a Weibull wind velocity distribution and evaluated airfoil performance at low Reynolds numbers. Each blade was divided into 15 radial sections to calculate local flow velocities, aerodynamic forces, and torque contributions. We iterated on the chord distribution and blade twist to achieve a predicted shaft power of approximately 2 W. The final geometry featured a 6 in span, a chord taper from 2 in to 0.5 in, and a root-to-tip twist of 37.7°. A simplified cantilever beam analysis predicted a maximum bending stress of 5.2 MPa and a factor of safety of 10.5.
 
 <figure style="text-align: center; margin: 25px 0;">
   <img src="{{ site.baseurl }}/assets/images/wind-turbine/blade-cad.png"
-       alt="Final twisted and tapered wind turbine blade CAD model"
-       style="width: 85%; border-radius: 6px;">
-  <figcaption style="font-size: 14px; color: #666;">
-    Figure 1. Final CAD model showing the blade taper and twist.
+       alt="CAD model of the final twisted and tapered wind turbine blade"
+       style="width: 90%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
+    Figure 1. Final blade geometry showing the chord taper and spanwise twist.
   </figcaption>
 </figure>
 
 ## Experimental Testing and Results
 
-The manufactured blades were tested in a wind tunnel using
-a magnetic particle brake and LabVIEW data acquisition.
-We analyzed rotor speed, shaft torque, mechanical power,
-and power coefficient under varying brake loads. The turbine
-generated 1.16 W at 1200 rpm, achieving 58% of the target,
-with a maximum measured power of 1.18 W at 1374 rpm.
-Although the blades satisfied the dimensional and structural
-requirements, the results highlighted the limitations of
-simplified aerodynamic modeling and the importance of
-representative low-Reynolds-number airfoil data and blade-tip
-losses.
+The manufactured blades were tested in Cornell's Big Blue wind tunnel using a magnetic particle brake, pitot-static tube, and LabVIEW data acquisition system. By varying the applied brake torque, we measured rotor speed and shaft torque to evaluate mechanical power, power coefficient, and tip-speed ratio. The turbine generated 1.16 W at 1200 rpm, achieving 58% of the design target, with a maximum measured power of 1.18 W at 1374 rpm. Although the blades satisfied the dimensional requirements and survived testing without damage, the aerodynamic performance fell below predictions. Our analysis identified limitations in the available low-Reynolds-number airfoil data and simplified aerodynamic assumptions, motivating future improvements through more representative airfoil data and blade element momentum modeling with tip and hub loss corrections.
 
 <figure style="text-align: center; margin: 25px 0;">
   <img src="{{ site.baseurl }}/assets/images/wind-turbine/testing.png"
-       alt="Wind turbine experimental setup"
-       style="width: 80%; border-radius: 6px;">
-  <figcaption style="font-size: 14px; color: #666;">
-    Figure 2. Experimental wind tunnel testing setup.
+       alt="Manufactured wind turbine mounted in the experimental test section"
+       style="width: 75%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
+    Figure 2. Manufactured turbine blades and experimental wind tunnel setup.
   </figcaption>
 </figure>
 
 <figure style="text-align: center; margin: 25px 0;">
   <img src="{{ site.baseurl }}/assets/images/wind-turbine/power-curve.png"
-       alt="Measured shaft power versus rotor speed"
-       style="width: 85%; border-radius: 6px;">
-  <figcaption style="font-size: 14px; color: #666;">
-    Figure 3. Experimental shaft power versus rotor speed
-    at a wind velocity of approximately 5 m/s.
+       alt="Experimental shaft power versus rotor speed"
+       style="width: 90%; border-radius: 6px;">
+  <figcaption style="font-size: 14px; color: #666; margin-top: 8px;">
+    Figure 3. Measured shaft power versus rotor speed at a wind velocity of approximately 5 m/s.
   </figcaption>
 </figure>
 
 ## My Contribution
 
-[Describe your specific responsibilities and technical
-contributions to the project here.]
+<!-- Add your individual technical contributions here. -->
 
 <hr style="border: 0; border-top: 1px solid #ccc; margin: 30px 0;">
 
-<div style="margin: 25px 0;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 25px 0;">
+
   <a href="{{ site.baseurl }}/assets/images/wind-turbine/MAE4272FinalReport.pdf"
      target="_blank"
      rel="noopener noreferrer"
-     style="display: inline-block;
-            padding: 12px 24px;
-            background-color: #B31B1B;
-            color: white;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;">
+     style="display: inline-block; padding: 12px 24px; background-color: #B31B1B; color: white; border-radius: 6px; text-decoration: none; font-weight: 600;">
     View Full Design Report (PDF) ↗
   </a>
+
+  <a href="{{ site.baseurl }}/assets/images/wind-turbine/MAE4272DesignPresentation.pdf"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="display: inline-block; padding: 12px 24px; border: 1px solid #B31B1B; color: #B31B1B; border-radius: 6px; text-decoration: none; font-weight: 600;">
+    View Design Presentation (PDF) ↗
+  </a>
+
 </div>
